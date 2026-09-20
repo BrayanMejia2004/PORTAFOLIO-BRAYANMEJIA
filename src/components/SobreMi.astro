@@ -1,171 +1,157 @@
 ---
-import {
-	getTranslation,
-	type Language,
-	type TranslationKey,
-} from "../i18n/dictionaries";
+import { Image } from "astro:assets";
 import foto2 from "../assets/Foto2.png";
-import fondo2 from "../assets/Fondo2.png";
 
-interface Props {
-	lang: Language;
-}
-
-const { lang } = Astro.props;
-const t = (key: TranslationKey) => getTranslation(key, lang);
-
-const education = [1, 2, 3, 4].map((n) => {
-	const key = (suffix: string) =>
-		`sobreMi.ed${n}.${suffix}` as TranslationKey;
-	return {
-		titulo: t(key("titulo")),
-		institucion: t(key("institucion")),
-	};
-});
+const education = [
+	{
+		titulo: "Ingeniería en Sistemas",
+		institucion: "Unidades Tecnológicas de Santander (2024 - 2026)",
+	},
+	{
+		titulo: "Tecnólogo en Desarrollo de Sistemas Informáticos",
+		institucion: "Unidades Tecnológicas de Santander (2021 - 2024)",
+	},
+	{
+		titulo: "Técnico en Sistemas",
+		institucion: "Servicio Nacional de Aprendizaje SENA (2019 - 2020)",
+	},
+	{
+		titulo: "Bachiller Técnico con Especialidad en Sistemas",
+		institucion: "Colegio Técnico Industrial José Elías Puyana (2015-2020)",
+	},
+];
 ---
 
 <section
 	id="sobreMi"
 	data-sobre-mi
-	class="relative isolate flex h-270 w-full max-h-270 shrink-0 items-center overflow-hidden bg-cover bg-center text-center text-[300px] text-white box-border max-[1600px]:h-192 max-[1600px]:max-h-192 max-[1600px]:top-20 max-[768px]:h-auto max-[768px]:max-h-none max-[768px]:flex-col max-[768px]:items-center max-[768px]:px-[25px] max-[768px]:py-10"
-	style={`background-image: url(${fondo2.src})`}
+	class="grid w-full grid-cols-2 items-center gap-10 bg-obsidian px-20 py-30 text-left max-[1600px]:px-12.5 max-[1600px]:py-20 max-[768px]:grid-cols-1 max-[768px]:justify-items-center max-[768px]:gap-8 max-[768px]:px-6.25 max-[768px]:pt-30 max-[768px]:pb-12.5 max-[768px]:text-center"
 >
 	<div
-		class="absolute top-47.5 h-200 w-200 shrink-0 max-[1600px]:top-28.25 max-[1600px]:left-9 max-[1600px]:h-162.75 max-[1600px]:w-156.5 max-[768px]:static max-[768px]:top-auto max-[768px]:left-auto max-[768px]:flex max-[768px]:w-full max-[768px]:h-auto max-[768px]:justify-center"
+		class="flex h-145 w-full items-start justify-center max-[768px]:h-auto max-[768px]:w-full"
 	>
-		<img
-			src={foto2.src}
+		<Image
+			src={foto2}
 			alt="Foto de Brayan Mejia"
-			class="absolute top-11 left-20 object-cover max-[1600px]:top-6 max-[1600px]:left-5 max-[1600px]:w-150 max-[1600px]:h-[631.9px] max-[768px]:static max-[768px]:top-0 max-[768px]:left-0 max-[768px]:w-[220px] max-[768px]:h-auto max-[768px]:object-contain"
+			width={841}
+			height={890}
+			class="h-170 w-135 max-w-none rounded-[20px] object-contain translate-y-18.5 max-[1600px]:h-145 max-[1600px]:w-115 max-[1600px]:translate-y-31.5 max-[768px]:h-auto max-[768px]:w-full max-[768px]:max-w-[320px] max-[768px]:translate-y-0"
 		/>
 	</div>
 
 	<div
-		class="z-1 mx-auto flex w-full max-w-460 items-center justify-end gap-12.5 px-25 py-0 max-[1600px]:px-25 max-[1600px]:gap-12.5 max-[768px]:justify-center max-[768px]:px-0"
+		class="flex w-full flex-col items-start justify-start gap-8 translate-y-25 max-[1600px]:translate-y-15 max-[768px]:items-center max-[768px]:translate-y-0"
 	>
 		<div
-			class="flex shrink-0 flex-col items-center justify-center gap-12.5 p-2.5 text-hero-xl max-[1600px]:w-135.25 max-[1600px]:gap-12.5 max-[768px]:w-full max-[768px]:gap-8"
+			class="flex w-full flex-wrap items-center justify-between gap-4 max-[768px]:justify-center"
 		>
-			<div class="flex items-center justify-center gap-12.5 max-[768px]:gap-3">
+			<div
+				class="inline-flex items-start justify-start rounded-full px-4 pt-1.5 pb-1.5 outline-1 outline-electric -outline-offset-1"
+			>
+				<div
+					data-sobre-badge
+					class="text-sky text-xs font-medium uppercase wrap-break-word"
+				>
+					Sobre Mi
+				</div>
+			</div>
+
+			<div class="flex items-center justify-start gap-2.5">
 				<button
 					type="button"
 					aria-label="Anterior"
 					data-sobre-arrow="prev"
-					class="cursor-pointer text-white transition-opacity hover:opacity-70"
+					class="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full outline-1 outline-white/7 -outline-offset-1 text-white transition-colors hover:bg-white/10"
 				>
 					<svg
-						width="48"
-						height="48"
+						width="20"
+						height="20"
 						viewBox="0 0 24 24"
 						fill="none"
 						xmlns="http://www.w3.org/2000/svg"
-						class="max-[768px]:h-8 max-[768px]:w-8"
 					>
 						<path
 							d="M15 18L9 12L15 6"
-							stroke="white"
+							stroke="currentColor"
 							stroke-width="2"
 							stroke-linecap="round"
 							stroke-linejoin="round"></path>
 					</svg>
 				</button>
-				<h2
-					data-sobre-title="about"
-					class="animate-fade-in text-hero-md leading-[120%] underline underline-offset-8 max-[1600px]:text-h1 max-[768px]:text-[31px]"
-				>
-					{t("sobreMi.titulo")}
-				</h2>
-
-				<h2
-					data-sobre-title="educacion"
-					class="hidden text-hero-md leading-[120%] underline underline-offset-8 max-[1600px]:text-h1 max-[768px]:text-[31px]"
-				>
-					{t("sobreMi.educacion")}
-				</h2>
 
 				<button
 					type="button"
 					aria-label="Siguiente"
 					data-sobre-arrow="next"
-					class="cursor-pointer text-white transition-opacity hover:opacity-70"
+					class="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full outline-1 outline-white/7 -outline-offset-1 text-white transition-colors hover:bg-white/10"
 				>
 					<svg
-						width="48"
-						height="48"
+						width="20"
+						height="20"
 						viewBox="0 0 24 24"
 						fill="none"
 						xmlns="http://www.w3.org/2000/svg"
-						class="max-[768px]:h-8 max-[768px]:w-8"
 					>
 						<path
 							d="M9 6L15 12L9 18"
-							stroke="white"
+							stroke="currentColor"
 							stroke-width="2"
 							stroke-linecap="round"
 							stroke-linejoin="round"></path>
 					</svg>
 				</button>
 			</div>
+		</div>
 
+		<div
+			class="text-[72px] font-semibold leading-[105%] max-[1600px]:text-[56px] max-[768px]:text-[40px]"
+		>
+			<span class="text-white">Mi </span>
+			<span class="text-electric">Trayectoria</span>
+		</div>
+
+		<div
+			role="tabpanel"
+			data-sobre-panel="about"
+			data-label="Sobre Mi"
+			class="flex w-full flex-col items-start justify-start gap-5"
+		>
 			<div
-				role="tabpanel"
-				data-sobre-panel="about"
-				class="animate-fade-in"
+				class="self-stretch text-base font-normal leading-[28.8px] text-white max-[768px]:text-sm"
 			>
-				<div
-					class="flex w-203 flex-col items-center justify-center gap-2.5 text-lg max-[1600px]:w-auto max-[1600px]:text-base max-[768px]:w-full max-[768px]:text-sm"
-				>
-					<div
-						class="flex items-center justify-center self-stretch p-5 max-[1600px]:p-2.5"
-					>
-						<div
-							class="relative flex-1 text-justify text-base-line-height leading-[120%]"
-						>
-							{t("sobreMi.parrafo")}
-						</div>
-					</div>
-					<div
-						class="flex items-center justify-center self-stretch p-5 max-[1600px]:p-2.5"
-					>
-						<div
-							class="relative flex-1 text-justify text-base-line-height leading-[120%]"
-						>
-							{t("sobreMi.cita")}
-						</div>
-					</div>
-					<a
-						href="#contacto"
-						class="flex items-center justify-center rounded-2xl border-[0.5px] border-solid border-white bg-transparent py-2.5 px-5 text-left text-base shadow-[0px_4px_4px_rgba(0,0,0,0.25)] transition-colors hover:bg-white/10"
-					>
-						<div class="relative leading-[120%]">
-							{t("sobreMi.cta")}
-						</div>
-					</a>
-				</div>
+				Mi camino comenzó en las Unidades Tecnológicas de Santander,
+				cursando la carrera de Tecnología en Desarrollo de Sistemas
+				Informáticos, y continué con la Ingeniería en Sistemas. Fue en
+				ese camino donde conocí el diseño UX/UI, y desde entonces es lo
+				que más me apasiona hacer.
 			</div>
+			<div
+				class="self-stretch text-base font-normal leading-[28.8px] text-[#8a94a8] max-[768px]:text-sm"
+			>
+				“ Creo en investigar antes de diseñar, en simplificar sin perder
+				personalidad, y en que cada pantalla debe resolver un problema
+				real, no solo verse bien. ”
+			</div>
+		</div>
 
-			<div role="tabpanel" data-sobre-panel="educacion" class="hidden">
-				<div
-					class="flex w-203 flex-col items-center justify-center text-center text-xl max-[1600px]:w-142.25 max-[1600px]:text-lg max-[768px]:w-full max-[768px]:items-start max-[768px]:text-left"
-				>
-					<div
-						class="flex flex-col items-start justify-center gap-2.5"
-					>
-						{
-							education.map((ed) => (
-								<div class="flex flex-col items-start justify-center gap-1.25 self-stretch p-2.5">
-									<div class="relative font-medium leading-[120%] max-[1600px]:text-base max-[768px]:text-sm">
-										{ed.titulo}
-									</div>
-									<div class="relative text-base leading-[120%] text-slate max-[1600px]:text-base max-[768px]:text-sm">
-										{ed.institucion}
-									</div>
-								</div>
-							))
-						}
+		<div
+			role="tabpanel"
+			data-sobre-panel="educacion"
+			data-label="Mi Educación"
+			class="hidden w-full flex-col items-start justify-start gap-5"
+		>
+			{
+				education.map((ed) => (
+					<div class="flex w-full flex-col items-start justify-center gap-1 pb-4">
+						<div class="text-base font-medium leading-[120%] text-white max-[768px]:text-sm">
+							{ed.titulo}
+						</div>
+						<div class="text-sm leading-[120%] text-[#8a94a8] max-[768px]:text-xs">
+							{ed.institucion}
+						</div>
 					</div>
-				</div>
-			</div>
+				))
+			}
 		</div>
 	</div>
 </section>
@@ -175,26 +161,15 @@ const education = [1, 2, 3, 4].map((n) => {
 	if (root) {
 		const arrows =
 			root.querySelectorAll<HTMLButtonElement>("[data-sobre-arrow]");
-		const titles = root.querySelectorAll<HTMLElement>("[data-sobre-title]");
+		const badge = root.querySelector<HTMLElement>("[data-sobre-badge]");
 		const panels = root.querySelectorAll<HTMLElement>("[data-sobre-panel]");
 
 		const apply = (index: number) => {
-			titles.forEach((title, i) => {
-				const isActive = i === index;
-				title.classList.toggle("hidden", !isActive);
-				if (isActive) {
-					title.classList.remove("animate-fade-in");
-					void title.offsetWidth;
-					title.classList.add("animate-fade-in");
-				}
-			});
 			panels.forEach((panel, i) => {
 				const isActive = i === index;
 				panel.classList.toggle("hidden", !isActive);
-				if (isActive) {
-					panel.classList.remove("animate-fade-in");
-					void panel.offsetWidth;
-					panel.classList.add("animate-fade-in");
+				if (isActive && badge) {
+					badge.textContent = panel.getAttribute("data-label") ?? "";
 				}
 			});
 		};

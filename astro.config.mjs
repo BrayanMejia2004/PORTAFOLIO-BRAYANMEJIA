@@ -6,13 +6,6 @@ import vercel from '@astrojs/vercel';
 // https://astro.build/config
 export default defineConfig({
 	adapter: vercel(),
-	i18n: {
-		defaultLocale: 'es',
-		locales: ['es', 'en'],
-		routing: {
-			prefixDefaultLocale: true,
-		},
-	},
 	vite: {
 		plugins: [tailwindcss()],
 	},

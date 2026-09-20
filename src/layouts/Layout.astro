@@ -3,20 +3,18 @@ import "@fontsource-variable/geist";
 import "../styles/global.css";
 
 interface Props {
-	lang?: string;
 	title?: string;
 	description?: string;
 }
 
 const {
-	lang = "es",
 	title = "Brayan Mejia — UX/UI Designer",
 	description = "Diseño de experiencias digitales con precisión, claridad y empatía.",
 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang="es">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />

@@ -1,126 +1,136 @@
----
-import {
-	getTranslation,
-	type Language,
-	type TranslationKey,
-} from "../i18n/dictionaries";
-import fondo from "../assets/Fondo3.png";
-
-interface Props {
-	lang: Language;
-}
-
-const { lang } = Astro.props;
-const t = (key: TranslationKey) => getTranslation(key, lang);
----
-
 <section
 	id="contacto"
-	class="relative isolate flex h-270 w-full max-h-270 shrink-0 flex-col items-center justify-center gap-12.5 box-border bg-cover bg-center text-left text-hero-xl text-white max-[1600px]:top-20 max-[1600px]:h-192 max-[1600px]:max-h-192 max-[1600px]:gap-6 max-[1600px]:text-hero-lg max-[768px]:h-auto max-[768px]:max-h-none max-[768px]:px-[25px] max-[768px]:gap-6"
-	style={`background-image: url(${fondo.src})`}
+	class="grid w-full grid-cols-2 items-center gap-20 bg-obsidian px-20 py-30 text-left max-[1600px]:px-12.5 max-[1600px]:py-20 max-[768px]:grid-cols-1 max-[768px]:gap-8 max-[768px]:px-6.25 max-[768px]:py-12.5 max-[768px]:text-center"
 >
-	<div class="z-0 flex flex-col items-start self-stretch">
+	<div
+		class="flex w-full flex-col items-center justify-center gap-6 text-center"
+	>
 		<div
-			class="flex h-27.75 items-center justify-center self-stretch p-2.5 box-border"
+			class="inline-flex items-start justify-start rounded-full px-4 pt-1.5 pb-1.5 outline-1 outline-electric -outline-offset-1"
 		>
-			<div class="relative leading-[120%] max-[768px]:text-[30px]">
-				{t("contacto.titulo")}
+			<div class="text-sky text-xs font-medium uppercase wrap-break-word">
+				Contacto
 			</div>
 		</div>
+
 		<div
-			class="relative -mt-2.5 flex h-9.75 items-center justify-center self-stretch p-2.5 box-border text-base max-[768px]:justify-center"
+			class="self-stretch text-[72px] font-semibold leading-[105%] text-white max-[1600px]:text-[56px] max-[768px]:text-[40px] max-[768px]:text-center"
 		>
-			<div class="relative leading-[120%] max-[768px]:text-center max-[768px]:font-normal">
-				{t("contacto.subtitulo")}
-			</div>
+			<span>¿Trabajamos </span>
+			<span class="text-electric">Juntos?</span>
+		</div>
+
+		<div
+			class="self-stretch text-base font-normal leading-[25.6px] text-[#8a94a8] max-[768px]:text-sm max-[768px]:text-center"
+		>
+			¿Tienes un proyecto en mente o una vacante que encaje conmigo? Escríbeme y diseñemos algo increíble.
 		</div>
 	</div>
 
-	<form
-		class="z-1 grid shrink-0 grid-cols-[repeat(2,340px)] content-start gap-x-5 gap-y-2.5 p-5 text-base box-border max-[1600px]:grid-cols-[repeat(2,320px)] max-[1600px]:gap-y-2.5 max-[768px]:grid-cols-1 max-[768px]:w-full max-[768px]:shrink max-[768px]:min-w-0 max-[768px]:px-0"
+	<div
+		class="flex w-full flex-col items-center justify-center gap-6"
 	>
-		<div class="flex flex-col items-start gap-2.5 px-5 py-2.5 col-1 row-1 max-[768px]:col-auto max-[768px]:row-auto max-[768px]:w-full max-[768px]:px-0">
-			<label class="flex items-center justify-center font-bold">
-				<span class="relative leading-[120%]">
-					{t("contacto.campoNombre")}
-				</span>
-			</label>
-			<input
-				type="text"
-				required
-				placeholder={t("contacto.placeholderNombre")}
-				class="h-11.25 w-75 max-h-11.25 box-border flex items-center justify-center rounded-md border border-solid border-white bg-transparent px-7.5 py-2.5 text-base text-white placeholder:text-white/50 outline-none max-[1600px]:w-70 max-[1600px]:px-5 max-[768px]:w-full"
-			/>
-		</div>
-		<div class="flex flex-col items-start gap-2.5 px-5 py-2.5 col-2 row-1 max-[768px]:col-auto max-[768px]:row-auto max-[768px]:w-full max-[768px]:px-0">
-			<label class="flex items-center justify-center font-bold">
-				<span class="relative leading-[120%]">
-					{t("contacto.campoCorreo")}
-				</span>
-			</label>
-			<input
-				type="email"
-				required
-				placeholder={t("contacto.placeholderCorreo")}
-				class="h-11.25 w-75 max-h-11.25 box-border flex items-center justify-center rounded-md border border-solid border-white bg-transparent px-7.5 py-2.5 text-base text-white placeholder:text-white/50 outline-none max-[1600px]:w-70 max-[1600px]:px-5 max-[768px]:w-full"
-			/>
-		</div>
-		<div class="flex flex-col items-start gap-2.5 px-5 py-2.5 col-1 row-2 max-[768px]:col-auto max-[768px]:row-auto max-[768px]:w-full max-[768px]:px-0">
-			<label class="flex items-center justify-center font-bold">
-				<span class="relative leading-[120%]">
-					{t("contacto.campoCelular")}
-				</span>
-			</label>
-			<input
-				type="tel"
-				required
-				data-contacto-telefono
-				inputmode="numeric"
-				pattern="[0-9]*"
-				placeholder={t("contacto.placeholderCelular")}
-				class="h-11.25 w-75 max-h-11.25 box-border flex items-center justify-center rounded-md border border-solid border-white bg-transparent px-7.5 py-2.5 text-base text-white placeholder:text-white/50 outline-none max-[1600px]:w-70 max-[1600px]:px-5 max-[768px]:w-full"
-			/>
-		</div>
-		<div class="flex flex-col items-start gap-2.5 px-5 py-2.5 col-2 row-2 max-[768px]:col-auto max-[768px]:row-auto max-[768px]:w-full max-[768px]:px-0">
-			<label class="flex items-center justify-center font-bold">
-				<span class="relative leading-[120%]">
-					{t("contacto.campoCiudad")}
-				</span>
-			</label>
-			<input
-				type="text"
-				required
-				placeholder={t("contacto.placeholderCiudad")}
-				class="h-11.25 w-75 max-h-11.25 box-border flex items-center justify-center rounded-md border border-solid border-white bg-transparent px-7.5 py-2.5 text-base text-white placeholder:text-white/50 outline-none max-[1600px]:w-70 max-[1600px]:px-5 max-[768px]:w-full"
-			/>
-		</div>
-		<div
-			class="flex h-39.75 flex-col items-start gap-2.5 px-5 py-2.5 col-[1/span_2] row-[3/span_2] max-[768px]:col-span-1 max-[768px]:row-auto max-[768px]:w-full max-[768px]:px-0"
+		<form
+			class="flex w-full flex-col items-start justify-start gap-6 max-[768px]:items-center"
 		>
-			<label class="flex items-center justify-center font-bold">
-				<span class="relative leading-[120%]">
-					{t("contacto.campoMensaje")}
-				</span>
+		<div class="grid w-full grid-cols-2 gap-5 max-[768px]:grid-cols-1">
+			<div class="flex flex-col items-start justify-start gap-2">
+				<label
+					for="contacto-nombre"
+					class="text-[13px] font-semibold text-[#8a94a8]"
+				>
+					Tu Nombre *
+				</label>
+				<input
+					id="contacto-nombre"
+					type="text"
+					required
+					placeholder="Eje. Juan Perez"
+					class="w-full rounded-lg bg-transparent p-4 text-sm font-normal text-[#565f76] outline-1 outline-white/7 -outline-offset-1 placeholder:text-[#565f76] focus:outline-electric"
+				/>
+			</div>
+			<div class="flex flex-col items-start justify-start gap-2">
+				<label
+					for="contacto-correo"
+					class="text-[13px] font-semibold text-[#8a94a8]"
+				>
+					Correo Electrónico *
+				</label>
+				<input
+					id="contacto-correo"
+					type="email"
+					required
+					placeholder=ejemplo@gmail.com
+					class="w-full rounded-lg bg-transparent p-4 text-sm font-normal text-[#565f76] outline-1 outline-white/7 -outline-offset-1 placeholder:text-[#565f76] focus:outline-electric"
+				/>
+			</div>
+		</div>
+
+		<div class="grid w-full grid-cols-2 gap-5 max-[768px]:grid-cols-1">
+			<div class="flex flex-col items-start justify-start gap-2">
+				<label
+					for="contacto-celular"
+					class="text-[13px] font-semibold text-[#8a94a8]"
+				>
+					Celular *
+				</label>
+				<input
+					id="contacto-celular"
+					type="tel"
+					required
+					data-contacto-telefono
+					inputmode="numeric"
+					pattern="[0-9]*"
+					placeholder=302 000 0000
+					class="w-full rounded-lg bg-transparent p-4 text-sm font-normal text-[#565f76] outline-1 outline-white/7 -outline-offset-1 placeholder:text-[#565f76] focus:outline-electric"
+				/>
+			</div>
+			<div class="flex flex-col items-start justify-start gap-2">
+				<label
+					for="contacto-ciudad"
+					class="text-[13px] font-semibold text-[#8a94a8]"
+				>
+					Ciudad *
+				</label>
+				<input
+					id="contacto-ciudad"
+					type="text"
+					required
+					placeholder="Ingrese su ciudad"
+					class="w-full rounded-lg bg-transparent p-4 text-sm font-normal text-[#565f76] outline-1 outline-white/7 -outline-offset-1 placeholder:text-[#565f76] focus:outline-electric"
+				/>
+			</div>
+		</div>
+
+		<div class="flex w-full flex-col items-start justify-start gap-2">
+			<label
+				for="contacto-mensaje"
+				class="text-[13px] font-semibold text-[#8a94a8]"
+			>
+				Mensaje *
 			</label>
 			<textarea
+				id="contacto-mensaje"
 				required
-				placeholder={t("contacto.placeholderMensaje")}
-				class="h-27.5 max-h-27.5 box-border flex items-center justify-center self-stretch rounded-md border border-solid border-white bg-transparent px-7.5 py-2.5 text-base text-white placeholder:text-white/50 outline-none resize-none"
+				placeholder="Ingresa tu mensaje.."
+				class="h-30 w-full resize-none rounded-lg bg-transparent p-4 text-sm font-normal text-[#565f76] outline-1 outline-white/7 -outline-offset-1 placeholder:text-[#565f76] focus:outline-electric"
 			></textarea>
 		</div>
-		<div
-			class="flex w-max flex-col items-start px-5 py-2.5 box-border col-1 row-5 max-[768px]:col-auto max-[768px]:row-auto max-[768px]:px-0 max-[768px]:w-full max-[768px]:items-center"
-		>
+
+		<div class="pt-2">
 			<button
 				type="submit"
-				class="flex shrink-0 items-center rounded-lg border-[0.5px] border-solid border-white bg-transparent px-5 py-2.5 shadow-[0px_4px_4px_rgba(0,0,0,0.25)] transition-colors hover:bg-white/10"
+				class="flex cursor-pointer items-center justify-center gap-2 rounded-full bg-electric px-6 py-3 transition-colors hover:bg-sky"
 			>
-				<b class="relative text-base font-bold leading-[120%]">
-					{t("contacto.enviar")}
-				</b>
+				<span
+					class="text-sm font-semibold uppercase text-white"
+				>
+					Enviar Mensaje
+				</span>
 			</button>
 		</div>
 	</form>
+	</div>
 </section>
 
 <script>

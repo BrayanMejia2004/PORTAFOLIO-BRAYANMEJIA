@@ -1,15 +1,7 @@
 ---
-import { getTranslation, type Language } from "../i18n/dictionaries";
+import { Image } from "astro:assets";
 import foto from "../assets/Foto.png";
 import cv from "../assets/Documentos/Hoja De Vida - Brayan Mejia.pdf";
-
-interface Props {
-	lang: Language;
-}
-
-const { lang } = Astro.props;
-const t = (key: Parameters<typeof getTranslation>[0]) =>
-	getTranslation(key, lang);
 ---
 
 <section
@@ -26,14 +18,15 @@ const t = (key: Parameters<typeof getTranslation>[0]) =>
 				<div
 					class="relative leading-[120%] max-[1600px]:text-h2 max-[1024px]:text-lg max-[768px]:text-lg"
 				>
-					{t("hero.hola")}
+					Hola, soy
 				</div>
 			</div>
 			<div
-				class="flex items-center justify-center rounded-[20px] border border-white/20 bg-white/10 px-10 py-2.5 text-base backdrop-blur-md shadow-[0_4px_24px_rgba(37,99,235,0.25)] max-[1600px]:text-sm max-[768px]:px-7.5 max-[768px]:py-2.5 max-[768px]:text-xs"
+				class="inline-flex items-start justify-start rounded-full px-4 pt-1.5 pb-1.5 outline-1 outline-electric -outline-offset-1"
 			>
-				<div class="relative leading-[120%] transform-[rotate(0.1deg)]">
-					{t("hero.disponible")}
+				<div class="text-sky text-xs font-medium uppercase wrap-break-word">
+					<span class="hidden max-[768px]:inline">Disponible</span>
+					<span class="max-[768px]:hidden">Disponible para proyectos</span>
 				</div>
 			</div>
 		</div>
@@ -63,7 +56,7 @@ const t = (key: Parameters<typeof getTranslation>[0]) =>
 			<div
 				class="relative inline-block w-109.75 shrink-0 font-light leading-[120%] max-[1600px]:w-100 max-[1600px]:font-medium max-[768px]:text-center max-[768px]:text-sm max-[768px]:font-normal max-[768px]:w-71.5"
 			>
-				{t("hero.tagline")}
+				“ Diseño de experiencias digitales con precisión, claridad y empatía. ”
 			</div>
 		</div>
 
@@ -71,7 +64,7 @@ const t = (key: Parameters<typeof getTranslation>[0]) =>
 			class="flex items-center gap-5.25 py-2.5 px-0 text-lg max-[1600px]:gap-5.25 max-[1600px]:text-base max-[768px]:justify-center max-[768px]:gap-2.5 max-[768px]:w-full"
 		>
 			<a
-				href={`/${lang}/#proyectos`}
+				href="/#proyectos"
 				class="flex w-54 items-center justify-center gap-2.5 rounded-2xl bg-electric py-2.5 pl-7.5 pr-5 box-border transition-colors hover:bg-sky max-[1600px]:w-auto max-[1600px]:py-2 max-[1600px]:pl-5 max-[1600px]:pr-5 max-[768px]:w-37.5 max-[768px]:h-10 max-[768px]:py-0 max-[768px]:pl-0 max-[768px]:pr-0 max-[768px]:gap-1.5 max-[768px]:text-[13px]"
 			>
 				<svg
@@ -102,7 +95,7 @@ const t = (key: Parameters<typeof getTranslation>[0]) =>
 						stroke-linejoin="round"></path>
 				</svg>
 				<div class="relative font-medium leading-[120%]">
-					{t("hero.verProyectos")}
+					Ver Proyectos
 				</div>
 			</a>
 			<a
@@ -145,7 +138,7 @@ const t = (key: Parameters<typeof getTranslation>[0]) =>
 						stroke-linejoin="round"></path>
 				</svg>
 				<div class="relative font-medium leading-[120%]">
-					{t("hero.descargarCV")}
+					Descargar CV
 				</div>
 			</a>
 		</div>
@@ -213,7 +206,7 @@ const t = (key: Parameters<typeof getTranslation>[0]) =>
 			<div
 				class="relative whitespace-nowrap font-medium leading-[120%] transform-[rotate(0.1deg)]"
 			>
-				{t("hero.badge.uxUi")}
+				UX/UI Designer
 			</div>
 		</div>
 		<div
@@ -222,7 +215,7 @@ const t = (key: Parameters<typeof getTranslation>[0]) =>
 			<div
 				class="relative whitespace-nowrap font-medium leading-[120%] transform-[rotate(0.1deg)]"
 			>
-				{t("hero.badge.prototipos")}
+				Prototipos
 			</div>
 		</div>
 		<div
@@ -231,7 +224,7 @@ const t = (key: Parameters<typeof getTranslation>[0]) =>
 			<div
 				class="relative whitespace-nowrap font-medium leading-[120%] transform-[rotate(0.1deg)]"
 			>
-				{t("hero.badge.website")}
+				Website Design
 			</div>
 		</div>
 		<div
@@ -240,7 +233,7 @@ const t = (key: Parameters<typeof getTranslation>[0]) =>
 			<div
 				class="relative whitespace-nowrap font-medium leading-[120%] transform-[rotate(0.1deg)]"
 			>
-				{t("hero.badge.designSystem")}
+				Design System
 			</div>
 		</div>
 		<div
@@ -249,7 +242,7 @@ const t = (key: Parameters<typeof getTranslation>[0]) =>
 			<div
 				class="relative whitespace-nowrap font-medium leading-[120%] transform-[rotate(0.1deg)]"
 			>
-				{t("hero.badge.figma")}
+				Figma
 			</div>
 		</div>
 		<div
@@ -258,7 +251,7 @@ const t = (key: Parameters<typeof getTranslation>[0]) =>
 			<div
 				class="relative whitespace-nowrap font-medium leading-[120%] transform-[rotate(0.1deg)]"
 			>
-				{t("hero.badge.mobileApp")}
+				Mobile App Design
 			</div>
 		</div>
 	</div>
@@ -266,9 +259,13 @@ const t = (key: Parameters<typeof getTranslation>[0]) =>
 	<div
 		class="absolute z-4 -bottom-66.75 left-[calc(50%-512px)] flex max-h-191.25 w-5xl max-w-5xl shrink-0 flex-col items-center justify-center p-2.5 box-border max-[1600px]:top-5 max-[1600px]:bottom-auto max-[1600px]:left-[calc(50%-354px)] max-[1600px]:w-177 max-[1600px]:h-148 max-[1600px]:max-w-177 max-[1600px]:max-h-148 max-[768px]:hidden"
 	>
-		<img
-			src={foto.src}
+		<Image
+			src={foto}
 			alt="Foto de Brayan Mejia"
+			width={1024}
+			height={765}
+			loading="eager"
+			fetchpriority="high"
 			class="relative h-186.25 max-w-full shrink-0 self-stretch overflow-hidden object-cover max-[1600px]:w-171.75 max-[1600px]:h-[509.8px] max-[1600px]:self-auto"
 		/>
 	</div>

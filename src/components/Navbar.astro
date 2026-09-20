@@ -1,28 +1,23 @@
 ---
-import { getTranslation, type Language } from "../i18n/dictionaries";
+import { Image } from "astro:assets";
 import logo from "../assets/ICONOCIRCULO.png";
 
-interface Props {
-	lang: Language;
-}
-
-const { lang } = Astro.props;
-const t = (key: Parameters<typeof getTranslation>[0]) =>
-	getTranslation(key, lang);
-
 const links = [
-	{ href: `/${lang}/#proyectos`, label: t("nav.proyectos") },
-	{ href: `/${lang}/#sobreMi`, label: t("nav.sobreMi") },
-	{ href: `/${lang}/#proceso`, label: t("nav.proceso") },
+	{ href: "/#proyectos", label: "Proyectos" },
+	{ href: "/#sobreMi", label: "Sobre Mi" },
+	{ href: "/#proceso", label: "Proceso" },
 ];
 ---
 
 <header
 	class="flex w-full max-w-[1840px] h-37.5 max-h-37.5 items-center justify-between rounded-t-[20px] p-5 max-[1600px]:h-25 max-[1600px]:max-h-25 max-[1600px]:py-2.5 max-[768px]:h-17.5 max-[768px]:max-h-17.5 max-[768px]:px-5 max-[768px]:py-0"
 >
-	<img
-		src={logo.src}
+	<Image
+		src={logo}
 		alt="Brayan Mejia"
+		width={155}
+		height={155}
+		loading="eager"
 		class="h-25 w-auto max-[1600px]:h-20 max-[768px]:h-16"
 	/>
 
@@ -49,9 +44,9 @@ const links = [
 			class="group flex h-12.5 w-49 items-center justify-center gap-2.5 rounded-xl bg-obsidian p-1.25 shadow-glow-primary max-[1600px]:h-11.25 max-[1600px]:rounded-3xl max-[1600px]:p-1.25 max-[768px]:h-10 max-[768px]:w-10 max-[768px]:p-0 max-[768px]:bg-electric max-[768px]:rounded-full"
 		>
 			<span
-				class="flex w-36.5 items-center justify-center gap-2.5 self-stretch rounded-xl bg-electric p-5 text-center font-sans text-base leading-[120%] font-medium text-white transition-all duration-300 group-hover:w-full max-[1600px]:rounded-3xl max-[768px]:hidden"
+				class="flex w-36.5 items-center justify-center gap-2.5 self-stretch rounded-xl bg-electric px-5 text-center font-sans text-base leading-[120%] font-medium text-white transition-all duration-300 group-hover:w-full max-[1600px]:rounded-3xl max-[768px]:hidden"
 			>
-				{t("nav.contactame")}
+				Contáctame
 			</span>
 
 			<svg
