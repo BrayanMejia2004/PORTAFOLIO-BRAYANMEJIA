@@ -1,5 +1,9 @@
 {
 	"redirects": [
-		{ "source": "/", "destination": "/es/", "permanent": true }
+		{
+			"source": "/",
+			"destination": "/",
+			"permanent": true
+		}
 	]
 }
