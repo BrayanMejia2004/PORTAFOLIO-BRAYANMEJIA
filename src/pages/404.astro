@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+	title="Página no encontrada — Brayan Mejía"
+	description="La página que buscás no existe."
+>
+	<main
+		id="contenido"
+		class="shell flex min-h-[70dvh] flex-col justify-center py-20"
+	>
+		<p class="label">Error 404</p>
+		<h1 class="mt-4 text-display">Esta página no existe.</h1>
+		<p class="mt-6 max-w-[44ch] text-lead text-muted">
+			Puede que el enlace esté viejo o mal escrito. Volvé al inicio para ver
+			los proyectos.
+		</p>
+		<div class="mt-9">
+			<a href="/" class="btn btn-primary">Volver al inicio</a>
+		</div>
+	</main>
+	<Footer />
+</Layout>

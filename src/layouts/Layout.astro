@@ -1,6 +1,7 @@
 ---
-import "@fontsource-variable/geist";
-import "../styles/global.css";
+import '@fontsource-variable/geist';
+import '../styles/global.css';
+import { site } from '../data/site';
 
 interface Props {
 	title?: string;
@@ -8,23 +9,62 @@ interface Props {
 }
 
 const {
-	title = "Brayan Mejia — UX/UI Designer",
-	description = "Diseño de experiencias digitales con precisión, claridad y empatía.",
+	title = `${site.name} — ${site.role}`,
+	description = 'Ingeniero de sistemas que diseña. Productos full-stack construidos de punta a punta: interfaces, APIs, bases de datos y despliegue.',
 } = Astro.props;
+
+// Sin `site` en astro.config.mjs no se emite canonical: mejor ausente que incorrecto.
+const canonical = Astro.site
+	? new URL(Astro.url.pathname, Astro.site).href
+	: undefined;
+
+const personSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'Person',
+	name: site.name,
+	jobTitle: 'Desarrollador full-stack y diseñador UX/UI',
+	email: `mailto:${site.email}`,
+	url: canonical,
+	address: {
+		'@type': 'PostalAddress',
+		addressLocality: 'Bucaramanga',
+		addressCountry: 'CO',
+	},
+	sameAs: [site.linkedin, site.instagram, ...(site.github ? [site.github] : [])],
+};
 ---
 
 <!doctype html>
 <html lang="es">
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
+
+		<title>{title}</title>
 		<meta name="description" content={description} />
+		{canonical && <link rel="canonical" href={canonical} />}
 		<meta name="color-scheme" content="dark" />
 		<link rel="icon" href="/favicon.ico" />
-		<title>{title}</title>
+
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content={site.name} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		{canonical && <meta property="og:url" content={canonical} />}
+		<meta property="og:locale" content="es_CO" />
+		<meta name="twitter:card" content="summary" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+
+		<script
+			is:inline
+			type="application/ld+json"
+			set:html={JSON.stringify(personSchema)}
+		/>
 	</head>
 	<body>
+		<a class="skip-link" href="#contenido">Saltar al contenido</a>
 		<slot />
 	</body>
 </html>

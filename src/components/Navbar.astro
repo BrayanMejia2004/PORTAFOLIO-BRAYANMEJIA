@@ -1,83 +1,209 @@
 ---
-import { Image } from "astro:assets";
-import logo from "../assets/ICONOCIRCULO.png";
+import Icon from './Icon.astro';
+import { mailtoUrl, site, whatsappUrl } from '../data/site';
 
 const links = [
-	{ href: "/#proyectos", label: "Proyectos" },
-	{ href: "/#sobreMi", label: "Sobre Mi" },
-	{ href: "/#proceso", label: "Proceso" },
+	{ href: '#proyectos', label: 'Proyectos', id: 'proyectos' },
+	{ href: '#stack', label: 'Stack', id: 'stack' },
+	{ href: '#sobre-mi', label: 'Sobre mí', id: 'sobre-mi' },
+	{ href: '#contacto', label: 'Contacto', id: 'contacto' },
 ];
 ---
 
 <header
-	class="flex w-full max-w-[1840px] h-37.5 max-h-37.5 items-center justify-between rounded-t-[20px] p-5 max-[1600px]:h-25 max-[1600px]:max-h-25 max-[1600px]:py-2.5 max-[768px]:h-17.5 max-[768px]:max-h-17.5 max-[768px]:px-5 max-[768px]:py-0"
+	data-header
+	class="sticky top-0 z-50 border-b border-transparent backdrop-blur-md transition-colors duration-300"
 >
-	<Image
-		src={logo}
-		alt="Brayan Mejia"
-		width={155}
-		height={155}
-		loading="eager"
-		class="h-25 w-auto max-[1600px]:h-20 max-[768px]:h-16"
-	/>
-
-	<nav
-		class="fixed top-12.5 left-1/2 z-50 flex -translate-x-1/2 items-center gap-7.5 rounded-[24px] border border-white/10 bg-black/0 px-8 py-4 backdrop-blur-md max-[1600px]:top-6.25 max-[1600px]:h-12.5 max-[1600px]:rounded-3xl max-[1600px]:justify-center max-[1600px]:gap-7.5 max-[1600px]:px-7.5 max-[1600px]:py-0 max-[768px]:hidden"
-	>
-		{
-			links.map((link) => (
-				<a
-					href={link.href}
-					class="text-center font-sans text-base leading-[120%] font-normal text-white transition-colors hover:text-electric hover:underline hover:decoration-electric hover:decoration-2 hover:underline-offset-8"
-				>
-					{link.label}
-				</a>
-			))
-		}
-	</nav>
-
-	<div class="flex items-center gap-4 max-[1600px]:gap-2.5">
+	<div class="shell flex h-16 items-center justify-between gap-4 lg:h-20">
 		<a
-			href="https://wa.me/573024550409"
-			target="_blank"
-			rel="noopener noreferrer"
-			class="group flex h-12.5 w-49 items-center justify-center gap-2.5 rounded-xl bg-obsidian p-1.25 shadow-glow-primary max-[1600px]:h-11.25 max-[1600px]:rounded-3xl max-[1600px]:p-1.25 max-[768px]:h-10 max-[768px]:w-10 max-[768px]:p-0 max-[768px]:bg-electric max-[768px]:rounded-full"
+			href="#top"
+			class="text-[0.95rem] font-semibold tracking-[-0.01em] whitespace-nowrap"
 		>
-			<span
-				class="flex w-36.5 items-center justify-center gap-2.5 self-stretch rounded-xl bg-electric px-5 text-center font-sans text-base leading-[120%] font-medium text-white transition-all duration-300 group-hover:w-full max-[1600px]:rounded-3xl max-[768px]:hidden"
-			>
-				Contáctame
-			</span>
-
-			<svg
-				width="30"
-				height="30"
-				viewBox="0 0 30 30"
-				fill="none"
-				class="aspect-square fill-white transition-opacity duration-300 group-hover:hidden max-[768px]:hidden"
-				xmlns="http://www.w3.org/2000/svg"
-			>
-				<path
-					d="M0 15C0 6.71573 6.71573 0 15 0C23.2843 0 30 6.71573 30 15C30 23.2843 23.2843 30 15 30C6.71573 30 0 23.2843 0 15Z"
-					fill="white"></path>
-				<path
-					d="M5 13.8005V16.1995H19.3939L12.7967 22.7967L14.5 24.5L24 15L14.5 5.5L12.7967 7.20328L19.3939 13.8005H5Z"
-					fill="black"></path>
-			</svg>
-
-			<svg
-				xmlns="http://www.w3.org/2000/svg"
-				width="1em"
-				height="1em"
-				viewBox="0 0 24 24"
-				class="hidden h-6 w-6 max-[768px]:block"
-			>
-				<path d="M0 0h24v24H0z" fill="none"></path>
-				<path
-					fill="currentColor"
-					d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91c0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.23 8.23 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23c-1.48 0-2.93-.39-4.19-1.15l-.3-.17l-3.12.82l.83-3.04l-.2-.32a8.2 8.2 0 0 1-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24M8.53 7.33c-.16 0-.43.06-.66.31c-.22.25-.87.86-.87 2.07c0 1.22.89 2.39 1 2.56c.14.17 1.76 2.67 4.25 3.73c.59.27 1.05.42 1.41.53c.59.19 1.13.16 1.56.1c.48-.07 1.46-.6 1.67-1.18s.21-1.07.15-1.18c-.07-.1-.23-.16-.48-.27c-.25-.14-1.47-.74-1.69-.82c-.23-.08-.37-.12-.56.12c-.16.25-.64.81-.78.97c-.15.17-.29.19-.53.07c-.26-.13-1.06-.39-2-1.23c-.74-.66-1.23-1.47-1.38-1.72c-.12-.24-.01-.39.11-.5c.11-.11.27-.29.37-.44c.13-.14.17-.25.25-.41c.08-.17.04-.31-.02-.43c-.06-.11-.56-1.35-.77-1.84c-.2-.48-.4-.42-.56-.43c-.14 0-.3-.01-.47-.01"
-				></path>
-			</svg>
+			{site.firstName}<span class="text-muted">&nbsp;{site.lastName}</span>
 		</a>
+
+		<nav class="hidden md:block" aria-label="Principal">
+			<ul class="flex items-center gap-8">
+				{
+					links.map((link) => (
+						<li>
+							<a
+								href={link.href}
+								data-nav-link
+								data-section={link.id}
+								class="text-sm text-muted transition-colors duration-200 hover:text-ink"
+							>
+								{link.label}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+
+		<div class="flex items-center gap-2">
+			<a
+				href={whatsappUrl}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="btn btn-primary hidden px-5 py-2.5 text-[0.8125rem] sm:inline-flex"
+			>
+				Hablemos
+				<Icon name="arrow-up-right" size={15} />
+			</a>
+
+			<button
+				type="button"
+				data-menu-toggle
+				aria-expanded="false"
+				aria-controls="menu-movil"
+				aria-label="Abrir menú"
+				class="flex h-11 w-11 items-center justify-center rounded-md border border-line text-ink transition-colors hover:bg-surface md:hidden"
+			>
+				<span data-icon-open class="flex"
+					><Icon name="menu" size={22} /></span
+				>
+				<span data-icon-close class="flex"
+					><Icon name="close" size={22} /></span
+				>
+			</button>
+		</div>
 	</div>
 </header>
+
+<div id="menu-movil" data-menu-panel class="bg-bg" aria-hidden="true">
+		<div
+			class="shell flex h-[calc(100dvh-4rem)] flex-col justify-between overflow-y-auto py-8"
+		>
+			<nav aria-label="Menú móvil">
+				<ul class="flex flex-col">
+					{
+						links.map((link) => (
+							<li class="border-b border-line">
+								<a
+									href={link.href}
+									class="block py-4 text-[1.375rem] font-medium text-ink"
+								>
+									{link.label}
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</nav>
+
+			<div class="flex flex-col gap-3 pt-8 pb-4">
+				<a
+					href={whatsappUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="btn btn-primary w-full"
+				>
+					<Icon name="whatsapp" size={18} />
+					Escribir por WhatsApp
+				</a>
+				<a href={mailtoUrl} class="btn btn-ghost w-full">
+					<Icon name="mail" size={18} />
+					Enviar un correo
+				</a>
+			</div>
+		</div>
+	</div>
+
+<style>
+	[data-menu-panel] {
+		display: none;
+	}
+
+	[data-menu-panel][data-open] {
+		display: block;
+		position: fixed;
+		inset: 4rem 0 0 0;
+		z-index: 40;
+		background: var(--color-bg);
+	}
+
+	[data-header][data-scrolled] {
+		border-color: var(--color-line);
+		background: color-mix(in srgb, var(--color-bg) 85%, transparent);
+	}
+
+	[data-menu-toggle] [data-icon-close] {
+		display: none;
+	}
+
+	[data-menu-toggle][aria-expanded='true'] [data-icon-open] {
+		display: none;
+	}
+
+	[data-menu-toggle][aria-expanded='true'] [data-icon-close] {
+		display: flex;
+	}
+</style>
+
+<script>
+	const header = document.querySelector<HTMLElement>('[data-header]');
+	const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+	const panel = document.querySelector<HTMLElement>('[data-menu-panel]');
+
+	const onScroll = () => header?.toggleAttribute('data-scrolled', window.scrollY > 8);
+	onScroll();
+	window.addEventListener('scroll', onScroll, { passive: true });
+
+	if (toggle && panel) {
+		const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+
+		const setOpen = (open: boolean) => {
+			toggle.setAttribute('aria-expanded', String(open));
+			toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+			panel.toggleAttribute('data-open', open);
+			panel.setAttribute('aria-hidden', String(!open));
+			document.documentElement.classList.toggle('overflow-hidden', open);
+			if (open) panel.querySelector<HTMLAnchorElement>('a')?.focus();
+		};
+
+		toggle.addEventListener('click', () => setOpen(!isOpen()));
+
+		panel.addEventListener('click', (event) => {
+			if ((event.target as HTMLElement).closest('a')) setOpen(false);
+		});
+
+		document.addEventListener('keydown', (event) => {
+			if (event.key === 'Escape' && isOpen()) {
+				setOpen(false);
+				toggle.focus();
+			}
+		});
+
+		window
+			.matchMedia('(min-width: 768px)')
+			.addEventListener('change', (event) => {
+				if (event.matches) setOpen(false);
+			});
+	}
+
+	const navLinks = document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]');
+	const sectionIds = ['proyectos', 'stack', 'sobre-mi', 'contacto'];
+	const sections = sectionIds
+		.map((id) => document.getElementById(id))
+		.filter((el): el is HTMLElement => el !== null);
+
+	if (navLinks.length && sections.length) {
+		const observer = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) {
+					if (!entry.isIntersecting) continue;
+					for (const link of navLinks) {
+						const active = link.dataset.section === entry.target.id;
+						link.toggleAttribute('aria-current', active);
+						link.classList.toggle('text-ink', active);
+						link.classList.toggle('text-muted', !active);
+					}
+				}
+			},
+			{ rootMargin: '-45% 0px -50% 0px' },
+		);
+
+		for (const section of sections) observer.observe(section);
+	}
+</script>

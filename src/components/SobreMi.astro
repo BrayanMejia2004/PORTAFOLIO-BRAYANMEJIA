@@ -1,185 +1,52 @@
 ---
-import { Image } from "astro:assets";
-import foto2 from "../assets/Foto2.png";
-
-const education = [
-	{
-		titulo: "Ingeniería en Sistemas",
-		institucion: "Unidades Tecnológicas de Santander (2024 - 2026)",
-	},
-	{
-		titulo: "Tecnólogo en Desarrollo de Sistemas Informáticos",
-		institucion: "Unidades Tecnológicas de Santander (2021 - 2024)",
-	},
-	{
-		titulo: "Técnico en Sistemas",
-		institucion: "Servicio Nacional de Aprendizaje SENA (2019 - 2020)",
-	},
-	{
-		titulo: "Bachiller Técnico con Especialidad en Sistemas",
-		institucion: "Colegio Técnico Industrial José Elías Puyana (2015-2020)",
-	},
+const facts = [
+	{ label: 'Ubicación', value: 'Bucaramanga, Colombia' },
+	{ label: 'Formación', value: 'Ingeniería en Sistemas · UTS' },
+	{ label: 'Enfoque', value: 'Full-stack · UX/UI' },
+	{ label: 'Disponibilidad', value: 'Full-time · Remoto o híbrido' },
+	{ label: 'Idiomas', value: 'Español nativo · Inglés técnico' },
 ];
 ---
 
 <section
-	id="sobreMi"
-	data-sobre-mi
-	class="grid w-full grid-cols-2 items-center gap-10 bg-obsidian px-20 py-30 text-left max-[1600px]:px-12.5 max-[1600px]:py-20 max-[768px]:grid-cols-1 max-[768px]:justify-items-center max-[768px]:gap-8 max-[768px]:px-6.25 max-[768px]:pt-30 max-[768px]:pb-12.5 max-[768px]:text-center"
+	id="sobre-mi"
+	aria-labelledby="sobre-title"
+	class="border-y border-line bg-surface/40 py-16 lg:py-24"
 >
-	<div
-		class="flex h-145 w-full items-start justify-center max-[768px]:h-auto max-[768px]:w-full"
-	>
-		<Image
-			src={foto2}
-			alt="Foto de Brayan Mejia"
-			width={841}
-			height={890}
-			class="h-170 w-135 max-w-none rounded-[20px] object-contain translate-y-18.5 max-[1600px]:h-145 max-[1600px]:w-115 max-[1600px]:translate-y-31.5 max-[768px]:h-auto max-[768px]:w-full max-[768px]:max-w-[320px] max-[768px]:translate-y-0"
-		/>
-	</div>
+	<div class="shell grid gap-10 md:grid-cols-12 md:gap-10 lg:gap-16">
+		<div class="md:col-span-7">
+			<h2 id="sobre-title" class="text-h2">
+				Ingeniero de sistemas que diseña.
+			</h2>
 
-	<div
-		class="flex w-full flex-col items-start justify-start gap-8 translate-y-25 max-[1600px]:translate-y-15 max-[768px]:items-center max-[768px]:translate-y-0"
-	>
-		<div
-			class="flex w-full flex-wrap items-center justify-between gap-4 max-[768px]:justify-center"
-		>
-			<div
-				class="inline-flex items-start justify-start rounded-full px-4 pt-1.5 pb-1.5 outline-1 outline-electric -outline-offset-1"
-			>
-				<div
-					data-sobre-badge
-					class="text-sky text-xs font-medium uppercase wrap-break-word"
-				>
-					Sobre Mi
-				</div>
-			</div>
-
-			<div class="flex items-center justify-start gap-2.5">
-				<button
-					type="button"
-					aria-label="Anterior"
-					data-sobre-arrow="prev"
-					class="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full outline-1 outline-white/7 -outline-offset-1 text-white transition-colors hover:bg-white/10"
-				>
-					<svg
-						width="20"
-						height="20"
-						viewBox="0 0 24 24"
-						fill="none"
-						xmlns="http://www.w3.org/2000/svg"
-					>
-						<path
-							d="M15 18L9 12L15 6"
-							stroke="currentColor"
-							stroke-width="2"
-							stroke-linecap="round"
-							stroke-linejoin="round"></path>
-					</svg>
-				</button>
-
-				<button
-					type="button"
-					aria-label="Siguiente"
-					data-sobre-arrow="next"
-					class="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full outline-1 outline-white/7 -outline-offset-1 text-white transition-colors hover:bg-white/10"
-				>
-					<svg
-						width="20"
-						height="20"
-						viewBox="0 0 24 24"
-						fill="none"
-						xmlns="http://www.w3.org/2000/svg"
-					>
-						<path
-							d="M9 6L15 12L9 18"
-							stroke="currentColor"
-							stroke-width="2"
-							stroke-linecap="round"
-							stroke-linejoin="round"></path>
-					</svg>
-				</button>
+			<div class="mt-6 space-y-5 text-[1.0625rem] leading-relaxed text-muted">
+				<p>
+					Vengo de la Ingeniería en Sistemas y del desarrollo de software.
+					Empecé diseñando interfaces en Figma y terminé construyendo lo
+					que hay detrás: APIs, autenticación, bases de datos y
+					despliegue.
+				</p>
+				<p>
+					Trabajo en las dos capas. Cuando diseño sé qué es caro de
+					construir; cuando construyo sé por qué una interfaz se siente
+					mal. Ese ida y vuelta es lo que aporto a un equipo de producto.
+				</p>
 			</div>
 		</div>
 
-		<div
-			class="text-[72px] font-semibold leading-[105%] max-[1600px]:text-[56px] max-[768px]:text-[40px]"
-		>
-			<span class="text-white">Mi </span>
-			<span class="text-electric">Trayectoria</span>
-		</div>
-
-		<div
-			role="tabpanel"
-			data-sobre-panel="about"
-			data-label="Sobre Mi"
-			class="flex w-full flex-col items-start justify-start gap-5"
-		>
-			<div
-				class="self-stretch text-base font-normal leading-[28.8px] text-white max-[768px]:text-sm"
-			>
-				Mi camino comenzó en las Unidades Tecnológicas de Santander,
-				cursando la carrera de Tecnología en Desarrollo de Sistemas
-				Informáticos, y continué con la Ingeniería en Sistemas. Fue en
-				ese camino donde conocí el diseño UX/UI, y desde entonces es lo
-				que más me apasiona hacer.
-			</div>
-			<div
-				class="self-stretch text-base font-normal leading-[28.8px] text-[#8a94a8] max-[768px]:text-sm"
-			>
-				“ Creo en investigar antes de diseñar, en simplificar sin perder
-				personalidad, y en que cada pantalla debe resolver un problema
-				real, no solo verse bien. ”
-			</div>
-		</div>
-
-		<div
-			role="tabpanel"
-			data-sobre-panel="educacion"
-			data-label="Mi Educación"
-			class="hidden w-full flex-col items-start justify-start gap-5"
-		>
-			{
-				education.map((ed) => (
-					<div class="flex w-full flex-col items-start justify-center gap-1 pb-4">
-						<div class="text-base font-medium leading-[120%] text-white max-[768px]:text-sm">
-							{ed.titulo}
+		<div class="md:col-span-5">
+			<dl class="border-t border-line">
+				{
+					facts.map((fact) => (
+						<div class="flex flex-col gap-1 border-b border-line py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+							<dt class="label">{fact.label}</dt>
+							<dd class="text-[0.9375rem] text-ink/90 sm:text-right">
+								{fact.value}
+							</dd>
 						</div>
-						<div class="text-sm leading-[120%] text-[#8a94a8] max-[768px]:text-xs">
-							{ed.institucion}
-						</div>
-					</div>
-				))
-			}
+					))
+				}
+			</dl>
 		</div>
 	</div>
 </section>
-
-<script>
-	const root = document.querySelector<HTMLElement>("[data-sobre-mi]");
-	if (root) {
-		const arrows =
-			root.querySelectorAll<HTMLButtonElement>("[data-sobre-arrow]");
-		const badge = root.querySelector<HTMLElement>("[data-sobre-badge]");
-		const panels = root.querySelectorAll<HTMLElement>("[data-sobre-panel]");
-
-		const apply = (index: number) => {
-			panels.forEach((panel, i) => {
-				const isActive = i === index;
-				panel.classList.toggle("hidden", !isActive);
-				if (isActive && badge) {
-					badge.textContent = panel.getAttribute("data-label") ?? "";
-				}
-			});
-		};
-
-		let current = 0;
-		arrows.forEach((arrow) => {
-			arrow.addEventListener("click", () => {
-				current = current === 0 ? 1 : 0;
-				apply(current);
-			});
-		});
-	}
-</script>

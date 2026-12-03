@@ -1,145 +1,123 @@
-<section
-	id="contacto"
-	class="grid w-full grid-cols-2 items-center gap-20 bg-obsidian px-20 py-30 text-left max-[1600px]:px-12.5 max-[1600px]:py-20 max-[768px]:grid-cols-1 max-[768px]:gap-8 max-[768px]:px-6.25 max-[768px]:py-12.5 max-[768px]:text-center"
->
+---
+import Icon from './Icon.astro';
+import cv from '../assets/Documentos/Hoja De Vida - Brayan Mejia.pdf';
+import { mailtoUrl, site, whatsappUrl } from '../data/site';
+
+const links = [
+	{ href: site.linkedin, label: 'LinkedIn', icon: 'linkedin' as const, external: true },
+	...(site.github
+		? [{ href: site.github, label: 'GitHub', icon: 'github' as const, external: true }]
+		: []),
+	{ href: site.instagram, label: 'Instagram', icon: 'instagram' as const, external: true },
+	{ href: cv, label: 'Descargar CV', icon: 'download' as const, external: false },
+];
+---
+
+<section id="contacto" aria-labelledby="contacto-title" class="shell py-16 lg:py-24">
 	<div
-		class="flex w-full flex-col items-center justify-center gap-6 text-center"
+		class="relative overflow-hidden rounded-lg border border-line bg-surface px-6 py-12 sm:px-10 lg:px-16 lg:py-20"
 	>
 		<div
-			class="inline-flex items-start justify-start rounded-full px-4 pt-1.5 pb-1.5 outline-1 outline-electric -outline-offset-1"
+			class="pointer-events-none absolute -top-40 left-1/2 h-[34rem] w-[34rem] -translate-x-1/2 rounded-full opacity-[0.14] [background:radial-gradient(circle_at_center,#2563eb,transparent_60%)]"
+			aria-hidden="true"
 		>
-			<div class="text-sky text-xs font-medium uppercase wrap-break-word">
-				Contacto
-			</div>
 		</div>
 
-		<div
-			class="self-stretch text-[72px] font-semibold leading-[105%] text-white max-[1600px]:text-[56px] max-[768px]:text-[40px] max-[768px]:text-center"
-		>
-			<span>¿Trabajamos </span>
-			<span class="text-electric">Juntos?</span>
-		</div>
+		<div class="relative mx-auto max-w-[36rem] text-center">
+			<p class="label">Contacto</p>
 
-		<div
-			class="self-stretch text-base font-normal leading-[25.6px] text-[#8a94a8] max-[768px]:text-sm max-[768px]:text-center"
-		>
-			¿Tienes un proyecto en mente o una vacante que encaje conmigo? Escríbeme y diseñemos algo increíble.
-		</div>
-	</div>
+			<h2 id="contacto-title" class="mt-4 text-h2">¿Hablemos?</h2>
 
-	<div
-		class="flex w-full flex-col items-center justify-center gap-6"
-	>
-		<form
-			class="flex w-full flex-col items-start justify-start gap-6 max-[768px]:items-center"
-		>
-		<div class="grid w-full grid-cols-2 gap-5 max-[768px]:grid-cols-1">
-			<div class="flex flex-col items-start justify-start gap-2">
-				<label
-					for="contacto-nombre"
-					class="text-[13px] font-semibold text-[#8a94a8]"
+			<p class="mx-auto mt-4 max-w-[44ch] text-[0.9375rem] leading-relaxed text-muted">
+				Si es una vacante, mándame la descripción y te digo si encaja.
+			</p>
+
+			<div class="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
+				<a
+					href={whatsappUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="btn btn-primary"
 				>
-					Tu Nombre *
-				</label>
-				<input
-					id="contacto-nombre"
-					type="text"
-					required
-					placeholder="Eje. Juan Perez"
-					class="w-full rounded-lg bg-transparent p-4 text-sm font-normal text-[#565f76] outline-1 outline-white/7 -outline-offset-1 placeholder:text-[#565f76] focus:outline-electric"
-				/>
+					<Icon name="whatsapp" size={18} />
+					Escribir por WhatsApp
+				</a>
+				<a href={mailtoUrl} class="btn btn-ghost">
+					<Icon name="mail" size={18} />
+					Enviar un correo
+				</a>
 			</div>
-			<div class="flex flex-col items-start justify-start gap-2">
-				<label
-					for="contacto-correo"
-					class="text-[13px] font-semibold text-[#8a94a8]"
-				>
-					Correo Electrónico *
-				</label>
-				<input
-					id="contacto-correo"
-					type="email"
-					required
-					placeholder=ejemplo@gmail.com
-					class="w-full rounded-lg bg-transparent p-4 text-sm font-normal text-[#565f76] outline-1 outline-white/7 -outline-offset-1 placeholder:text-[#565f76] focus:outline-electric"
-				/>
-			</div>
-		</div>
 
-		<div class="grid w-full grid-cols-2 gap-5 max-[768px]:grid-cols-1">
-			<div class="flex flex-col items-start justify-start gap-2">
-				<label
-					for="contacto-celular"
-					class="text-[13px] font-semibold text-[#8a94a8]"
+			<div class="mt-8 flex flex-wrap items-center justify-center gap-2">
+				<a
+					href={mailtoUrl}
+					data-email-text
+					class="font-mono text-[0.8125rem] text-ink transition-colors hover:text-accent-bright"
 				>
-					Celular *
-				</label>
-				<input
-					id="contacto-celular"
-					type="tel"
-					required
-					data-contacto-telefono
-					inputmode="numeric"
-					pattern="[0-9]*"
-					placeholder=302 000 0000
-					class="w-full rounded-lg bg-transparent p-4 text-sm font-normal text-[#565f76] outline-1 outline-white/7 -outline-offset-1 placeholder:text-[#565f76] focus:outline-electric"
-				/>
-			</div>
-			<div class="flex flex-col items-start justify-start gap-2">
-				<label
-					for="contacto-ciudad"
-					class="text-[13px] font-semibold text-[#8a94a8]"
+					{site.email}
+				</a>
+				<button
+					type="button"
+					data-copy-email
+					data-email={site.email}
+					class="inline-flex h-11 items-center gap-1.5 rounded-full border border-line px-3.5 text-xs text-muted transition-colors hover:border-muted/60 hover:text-ink"
 				>
-					Ciudad *
-				</label>
-				<input
-					id="contacto-ciudad"
-					type="text"
-					required
-					placeholder="Ingrese su ciudad"
-					class="w-full rounded-lg bg-transparent p-4 text-sm font-normal text-[#565f76] outline-1 outline-white/7 -outline-offset-1 placeholder:text-[#565f76] focus:outline-electric"
-				/>
+					<Icon name="copy" size={14} />
+					<span data-copy-label aria-live="polite">Copiar</span>
+				</button>
 			</div>
-		</div>
 
-		<div class="flex w-full flex-col items-start justify-start gap-2">
-			<label
-				for="contacto-mensaje"
-				class="text-[13px] font-semibold text-[#8a94a8]"
+			<ul
+				class="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 border-t border-line pt-8"
 			>
-				Mensaje *
-			</label>
-			<textarea
-				id="contacto-mensaje"
-				required
-				placeholder="Ingresa tu mensaje.."
-				class="h-30 w-full resize-none rounded-lg bg-transparent p-4 text-sm font-normal text-[#565f76] outline-1 outline-white/7 -outline-offset-1 placeholder:text-[#565f76] focus:outline-electric"
-			></textarea>
+				{
+					links.map((link) => (
+						<li>
+							<a
+								href={link.href}
+								target={link.external ? '_blank' : undefined}
+								rel={link.external ? 'noopener noreferrer' : undefined}
+								download={link.icon === 'download' ? true : undefined}
+								class="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-ink"
+							>
+								<Icon name={link.icon} size={16} />
+								{link.label}
+							</a>
+						</li>
+					))
+				}
+			</ul>
 		</div>
-
-		<div class="pt-2">
-			<button
-				type="submit"
-				class="flex cursor-pointer items-center justify-center gap-2 rounded-full bg-electric px-6 py-3 transition-colors hover:bg-sky"
-			>
-				<span
-					class="text-sm font-semibold uppercase text-white"
-				>
-					Enviar Mensaje
-				</span>
-			</button>
-		</div>
-	</form>
 	</div>
 </section>
 
 <script>
-	const input = document.querySelector<HTMLInputElement>(
-		"[data-contacto-telefono]",
-	);
-	input?.addEventListener("keydown", (event) => {
-		if (["e", "E", "+", "-", "."].includes(event.key)) {
-			event.preventDefault();
+	const button = document.querySelector<HTMLButtonElement>('[data-copy-email]');
+	const label = button?.querySelector<HTMLElement>('[data-copy-label]');
+
+	button?.addEventListener('click', async () => {
+		const email = button.dataset.email;
+		if (!email || !label) return;
+
+		try {
+			await navigator.clipboard.writeText(email);
+			label.textContent = 'Copiado';
+		} catch {
+			// Sin permiso de portapapeles: dejamos el correo seleccionado.
+			const text = document.querySelector<HTMLElement>('[data-email-text]');
+			if (text) {
+				const range = document.createRange();
+				range.selectNodeContents(text);
+				const selection = window.getSelection();
+				selection?.removeAllRanges();
+				selection?.addRange(range);
+			}
+			label.textContent = 'Ctrl + C';
+			return;
 		}
+
+		window.setTimeout(() => {
+			label.textContent = 'Copiar';
+		}, 2000);
 	});
 </script>

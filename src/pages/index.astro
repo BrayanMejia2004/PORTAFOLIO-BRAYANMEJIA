@@ -1,32 +1,22 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import Navbar from "../components/Navbar.astro";
-import Hero from "../components/Hero.astro";
-import Marquee from "../components/Marquee.astro";
-import Proyectos from "../components/Proyectos.astro";
-import SobreMi from "../components/SobreMi.astro";
-import Proceso from "../components/Proceso.astro";
-import Contacto from "../components/Contacto.astro";
-import Footer from "../components/Footer.astro";
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import Proyectos from '../components/Proyectos.astro';
+import Stack from '../components/Stack.astro';
+import SobreMi from '../components/SobreMi.astro';
+import Contacto from '../components/Contacto.astro';
+import Footer from '../components/Footer.astro';
 ---
 
-<Layout
-	title="Brayan Mejia — UX/UI Designer"
-	description="Diseño de experiencias digitales con precisión, claridad y empatía."
->
-	<div class="relative">
-		<div class="relative z-10 mx-10 max-[768px]:mx-0 max-[768px]:w-full">
-			<Navbar />
-			<main>
-				<Hero />
-			</main>
-		</div>
-
-		<Marquee />
+<Layout>
+	<Navbar />
+	<main id="contenido">
+		<Hero />
 		<Proyectos />
+		<Stack />
 		<SobreMi />
-		<Proceso />
 		<Contacto />
-		<Footer />
-	</div>
+	</main>
+	<Footer />
 </Layout>
