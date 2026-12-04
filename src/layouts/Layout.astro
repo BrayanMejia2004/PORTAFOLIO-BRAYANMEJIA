@@ -8,29 +8,50 @@ interface Props {
 	description?: string;
 }
 
-const {
-	title = `${site.name} — ${site.role}`,
-	description = 'Ingeniero de sistemas que diseña. Productos full-stack construidos de punta a punta: interfaces, APIs, bases de datos y despliegue.',
-} = Astro.props;
+const { title = site.seoTitle, description = site.description } = Astro.props;
 
-// Sin `site` en astro.config.mjs no se emite canonical: mejor ausente que incorrecto.
-const canonical = Astro.site
-	? new URL(Astro.url.pathname, Astro.site).href
-	: undefined;
+// `site` vive en astro.config.mjs: una sola fuente para canonical, OG y sitemap.
+const base = Astro.site ?? Astro.url.origin;
+const canonical = new URL(Astro.url.pathname, base).href;
+const ogImage = new URL('/og.png', base).href;
 
-const personSchema = {
-	'@context': 'https://schema.org',
+const person = {
 	'@type': 'Person',
 	name: site.name,
-	jobTitle: 'Desarrollador full-stack y diseñador UX/UI',
-	email: `mailto:${site.email}`,
+	jobTitle: site.jobTitle,
+	description: site.description,
 	url: canonical,
+	image: ogImage,
 	address: {
 		'@type': 'PostalAddress',
 		addressLocality: 'Bucaramanga',
+		addressRegion: 'Santander',
 		addressCountry: 'CO',
 	},
-	sameAs: [site.linkedin, site.instagram, ...(site.github ? [site.github] : [])],
+	// Institución real: Unidades Tecnológicas de Santander (UTS).
+	alumniOf: {
+		'@type': 'CollegeOrUniversity',
+		name: 'Unidades Tecnológicas de Santander',
+	},
+	knowsAbout: [
+		'Desarrollo full-stack',
+		'React',
+		'Node.js',
+		'Spring Boot',
+		'MongoDB',
+		'Docker',
+		'Figma',
+		'UX/UI',
+	],
+	sameAs: [site.linkedin, site.github, site.instagram].filter(Boolean),
+};
+
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'ProfilePage',
+	url: canonical,
+	inLanguage: 'es-CO',
+	mainEntity: person,
 };
 ---
 
@@ -43,24 +64,38 @@ const personSchema = {
 
 		<title>{title}</title>
 		<meta name="description" content={description} />
-		{canonical && <link rel="canonical" href={canonical} />}
+		<link rel="canonical" href={canonical} />
+		<meta name="robots" content="index, follow, max-image-preview:large" />
 		<meta name="color-scheme" content="dark" />
-		<link rel="icon" href="/favicon.ico" />
+		<meta name="theme-color" content="#080b14" />
+		<link rel="icon" href="/favicon.ico" sizes="32x32" />
+		<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+		<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content={site.name} />
+		<meta property="og:locale" content="es_CO" />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
-		{canonical && <meta property="og:url" content={canonical} />}
-		<meta property="og:locale" content="es_CO" />
-		<meta name="twitter:card" content="summary" />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:type" content="image/png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={`Portafolio de ${site.name}`} />
+
+		<!-- X/Twitter lee estas etiquetas; si faltan, cae a las de Open Graph. -->
+		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImage} />
+		<meta name="twitter:image:alt" content={`Portafolio de ${site.name}`} />
 
 		<script
 			is:inline
 			type="application/ld+json"
-			set:html={JSON.stringify(personSchema)}
+			set:html={JSON.stringify(jsonLd)}
 		/>
 	</head>
 	<body>

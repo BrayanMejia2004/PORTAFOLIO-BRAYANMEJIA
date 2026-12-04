@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://portafolio-brayanmejia.vercel.app/sitemap-index.xml

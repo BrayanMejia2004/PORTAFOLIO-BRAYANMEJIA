@@ -1,13 +1,15 @@
-/**
- * Datos de contacto y perfil.
- * Todo lo editable del sitio vive acá: no hay que tocar componentes para
- * cambiar el correo, el teléfono o los enlaces.
- */
+
 export const site = {
 	name: 'Brayan Mejía',
 	firstName: 'Brayan',
 	lastName: 'Mejía',
-	role: 'Desarrollador full-stack y diseñador UX/UI',
+	role: 'Tecnólogo e Ingeniero de sistemas Full-stack y UX/UI',
+	/** Título para la pestaña y los resultados de búsqueda. */
+	seoTitle: 'Brayan Mejía | Tecnólogo e ingeniero de sistemas UX/UI',
+	/** Cargo declarado en los datos estructurados. */
+	jobTitle: 'Ingeniero de sistemas, desarrollador full-stack y diseñador UX/UI',
+	description:
+		'Tecnólogo e Ingeniero de sistemas. Desarrollo productos web full-stack y los diseño en Figma, desde la interfaz hasta el despliegue.',
 	location: 'Bucaramanga, Colombia',
 	email: 'brayanymortega@gmail.com',
 	/** Solo dígitos, con indicativo de país. */

@@ -1,10 +1,10 @@
 ---
 const facts = [
-	{ label: 'Ubicación', value: 'Bucaramanga, Colombia' },
-	{ label: 'Formación', value: 'Ingeniería en Sistemas · UTS' },
-	{ label: 'Enfoque', value: 'Full-stack · UX/UI' },
-	{ label: 'Disponibilidad', value: 'Full-time · Remoto o híbrido' },
-	{ label: 'Idiomas', value: 'Español nativo · Inglés técnico' },
+	{ label: "Ubicación", value: "Bucaramanga, Colombia" },
+	{ label: "Formación", value: "Tecnología e Ingeniería en Sistemas" },
+	{ label: "Enfoque", value: "Full-stack · UX/UI" },
+	{ label: "Disponibilidad", value: "Full-time · Remoto o híbrido" },
+	{ label: "Idiomas", value: "Español nativo · Inglés técnico" },
 ];
 ---
 
@@ -16,36 +16,34 @@ const facts = [
 	<div class="shell grid gap-10 md:grid-cols-12 md:gap-10 lg:gap-16">
 		<div class="md:col-span-7">
 			<h2 id="sobre-title" class="text-h2">
-				Ingeniero de sistemas que diseña.
+				Sobre mí
 			</h2>
 
 			<div class="mt-6 space-y-5 text-[1.0625rem] leading-relaxed text-muted">
 				<p>
-					Vengo de la Ingeniería en Sistemas y del desarrollo de software.
-					Empecé diseñando interfaces en Figma y terminé construyendo lo
-					que hay detrás: APIs, autenticación, bases de datos y
-					despliegue.
+					Soy tecnólogo en desarrollo de sistemas informáticos e
+					Ingeniero de sistemas, con diplomados en UX/UI y gerencia de
+					proyectos. Combino programación y diseño en Figma.
 				</p>
 				<p>
-					Trabajo en las dos capas. Cuando diseño sé qué es caro de
-					construir; cuando construyo sé por qué una interfaz se siente
-					mal. Ese ida y vuelta es lo que aporto a un equipo de producto.
+					Entiendo el ciclo completo de un producto: cómo se diseña,
+					cómo se construye, cómo se despliega y cómo se corrige
+					cuando falla. Busco mi primera oportunidad en un equipo
+					donde pueda seguir creciendo.
 				</p>
 			</div>
 		</div>
 
 		<div class="md:col-span-5">
 			<dl class="border-t border-line">
-				{
-					facts.map((fact) => (
-						<div class="flex flex-col gap-1 border-b border-line py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-							<dt class="label">{fact.label}</dt>
-							<dd class="text-[0.9375rem] text-ink/90 sm:text-right">
-								{fact.value}
-							</dd>
-						</div>
-					))
-				}
+				{facts.map((fact) => (
+					<div class="flex flex-col gap-1 border-b border-line py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+						<dt class="label">{fact.label}</dt>
+						<dd class="text-[0.9375rem] text-ink/90 sm:text-right">
+							{fact.value}
+						</dd>
+					</div>
+				))}
 			</dl>
 		</div>
 	</div>

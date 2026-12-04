@@ -1,0 +1,32 @@
+# Brayan Mejía
+
+> Tecnólogo e ingeniero de sistemas en Bucaramanga, Colombia. Desarrollo productos web full-stack y los diseño en Figma, desde la interfaz hasta el despliegue.
+
+## Perfil
+
+- Nombre: Brayan Mejía
+- Cargo: Ingeniero de sistemas, desarrollador full-stack y diseñador UX/UI
+- Ubicación: Bucaramanga, Colombia
+- Formación: Tecnología e Ingeniería en Sistemas, Unidades Tecnológicas de Santander
+- Disponibilidad: roles full-time, remoto o híbrido
+- Idiomas: español nativo, inglés técnico
+
+## Proyectos
+
+- [InventoPro](https://sistemainventopro.vercel.app/login): sistema de inventario y ventas para pymes, en uso real con cerca de 1.500 productos. Node, Express, MongoDB, Redis, Docker. Tres roles: owner, admin y cajero.
+- [Biblioteca Libre](https://proyectobibliotecalibreuts.vercel.app/): sistema de gestión bibliotecaria con login por roles, catálogo, préstamos y reseñas. Spring Boot, MongoDB, React.
+- Landing InventoPro: diseño de landing de producto en Figma.
+- Yamaha XTZ150: landing de conversión para motociclistas.
+- Intercom Pro: landing de e-commerce para intercomunicadores Bluetooth.
+- Pizzería BOFF: landing con catálogo y diseño de app de pedidos a domicilio.
+
+## Stack
+
+Java 17, Spring Boot, Node, Express, TypeScript, MongoDB, Redis, Docker, GitHub Actions, React, Vite, Tailwind, Astro, Figma.
+
+## Contacto
+
+- Email: brayanymortega@gmail.com
+- LinkedIn: https://www.linkedin.com/in/brayan-yesid-mejia-ortega/
+- GitHub: https://github.com/BrayanMejia2004
+- Instagram: https://www.instagram.com/brayanmejia_ux_ui/

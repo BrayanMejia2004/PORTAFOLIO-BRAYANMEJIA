@@ -1,16 +1,5 @@
 import type { ImageMetadata } from 'astro';
 
-/**
- * Imágenes de proyectos.
- *
- * Convención:  src/assets/Imagenes/<CARPETA>/<archivo>.<ext>
- * Ejemplo:     src/assets/Imagenes/APPBIBLIOTECA/BIBLIOTECA1.webp
- *
- * Cada proyecto declara su `folder`. Se cargan con glob: si la carpeta no
- * existe o está vacía, el build NO se rompe y la tarjeta muestra el marco
- * de "vista previa pendiente". Para sumar imágenes alcanza con soltarlas
- * en la carpeta correspondiente.
- */
 const modules = {
 	...import.meta.glob<{ default: ImageMetadata }>(
 		'/src/assets/Imagenes/**/*.webp',
@@ -67,16 +56,15 @@ export interface Project {
 
 export const projects: Project[] = [
 	{
-		slug: 'inventario-pro',
+		slug: 'inventopro',
 		folder: 'INVENTOPRO',
-		title: 'Inventario Pro',
+		title: 'InventoPro',
 		year: '2026',
 		discipline: 'Full-stack',
 		summary:
-			'SaaS multitenant de inventario para pymes medianas y pequeñas. Tres roles con permisos distintos owner, admin y cajero. Administra productos, ventas, stock, sucursales y descarga de fracturas de forma sencilla.',
+			'Sistema de inventario y ventas para pymes, creado para reemplazar el cuaderno de la papelería de mi familia. Gestiona productos, stock, ventas, sucursales y facturas, con tres roles de acceso: owner, admin y cajero. Hoy está en uso real con cerca de 1.500 productos. Lo desarrollé con apoyo de IA, revisando cada pieza y corrigiendo los errores que surgieron en producción.',
 		stack: ['Node', 'Express', 'MongoDB', 'Redis', 'Docker', 'RBAC'],
 		live: 'https://sistemainventopro.vercel.app/login',
-		github: '',
 		status: 'En producción · Repositorio privado',
 	},
 	{
@@ -86,7 +74,7 @@ export const projects: Project[] = [
 		year: '2025',
 		discipline: 'Full-stack',
 		summary:
-			'Sistema de gestión bibliotecaria con autenticación por roles. Interfaz responsiva, de escritorio a móvil. Con funciones de Explorar catálogo, Solicitar préstamos, Gestionar perfil, Reseñar libros',
+			'Sistema de gestión bibliotecaria con login por roles: explorar el catálogo, solicitar préstamos, reseñar libros y gestionar el perfil. Nació como mi proyecto de grado en Android Studio, desarrollado sin IA, y luego lo actualicé a una versión web responsiva con Spring Boot y React.',
 		stack: ['Spring Boot', 'MongoDB', 'JWT', 'React 19', 'Responsive'],
 		live: 'https://proyectobibliotecalibreuts.vercel.app/',
 		href: 'https://www.figma.com/design/adddViPMojOi0Ll85wsfLC/PROYECTOS?node-id=1-341&t=ZEvTjnwbKJOXqUi8-1',
@@ -94,13 +82,13 @@ export const projects: Project[] = [
 		linkLabel: 'Ver diseño en Figma',
 	},
 	{
-		slug: 'landing-inventario-pro',
+		slug: 'landing-inventopro',
 		folder: 'LANDING INVENTOPRO',
-		title: 'Landing Inventario Pro',
+		title: 'Landing InventoPro',
 		year: '2026',
 		discipline: 'Diseño',
 		summary:
-			'Landing de producto para Inventario Pro: propuesta de valor, módulos, roles y captación de clientes.',
+			'Landing de producto para InventoPro: propuesta de valor, módulos, roles y captación de clientes.',
 		stack: ['Figma', 'Landing', 'CRO'],
 		proto:
 			'https://www.figma.com/proto/adddViPMojOi0Ll85wsfLC/PROYECTOS?node-id=114-86&t=fAeEO3ycCnGRVVUl-1',
@@ -114,7 +102,7 @@ export const projects: Project[] = [
 		year: '2025',
 		discipline: 'Diseño',
 		summary:
-			'Landing de conversión para la Yamaha XTZ150, pensada para motociclistas en búsqueda activa.',
+			'Ejercicio práctico: landing de conversión para motociclistas que están comparando modelos.',
 		stack: ['Figma', 'Landing', 'CRO'],
 		proto:
 			'https://www.figma.com/proto/adddViPMojOi0Ll85wsfLC/PROYECTOS?node-id=1-6227&t=fAeEO3ycCnGRVVUl-1',
@@ -142,7 +130,7 @@ export const projects: Project[] = [
 		year: '2026',
 		discipline: 'Diseño',
 		summary:
-			'Landing de pizzería con catálogo de pizzas y bebidas, quiénes son, más el diseño de la app de pedidos a domicilio.',
+			'Caso práctico basado en una pizzería real que ya no opera: landing con catálogo y diseño de app de pedidos a domicilio.',
 		stack: ['Figma', 'Landing', 'App móvil', 'E-commerce'],
 		proto:
 			'https://www.figma.com/proto/YQRb1gL4c4W3p8zsXRBsfW/App-Pizzeria?node-id=0-1&t=xuWMYodcb82tDPEU-1',
@@ -154,11 +142,11 @@ export const projects: Project[] = [
 export const stackGroups = [
 	{
 		label: 'Backend',
-		items: ['Java 17', 'Spring Boot', 'Node', 'Express', 'TypeScript'],
+		items: ['Java', 'Spring Boot', 'Node', 'Express', 'TypeScript'],
 	},
 	{
 		label: 'Datos',
-		items: ['MongoDB', 'Mongoose', 'Redis'],
+		items: ['MongoDB', 'Mongoose', 'Redis', 'PostgreSQL', 'MySQL'],
 	},
 	{
 		label: 'Auth',
@@ -166,14 +154,14 @@ export const stackGroups = [
 	},
 	{
 		label: 'Infra',
-		items: ['Docker', 'Docker Compose', 'GitHub Actions', 'Vercel'],
+		items: ['Docker', 'Docker Compose', 'GitHub', 'GitHub Actions', 'Vercel', 'Render'],
 	},
 	{
 		label: 'Frontend',
-		items: ['React 19', 'Vite', 'TanStack Query', 'Tailwind', 'Astro'],
+		items: ['React', 'Vite', 'TanStack Query', 'Tailwind', 'Astro'],
 	},
 	{
 		label: 'Diseño',
-		items: ['Figma', 'Design systems', 'Prototipado', 'UX research'],
+		items: ['Figma', 'Design systems', 'Prototipado'],
 	},
 ] as const;
