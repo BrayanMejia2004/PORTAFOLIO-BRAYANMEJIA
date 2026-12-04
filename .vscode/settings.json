@@ -1,4 +1,7 @@
 {
   "css.customData": [".vscode/tailwind.json"],
-  "scss.customData": [".vscode/tailwind.json"]
+  "scss.customData": [".vscode/tailwind.json"],
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true,
+  "typescript.preferences.autoImportSpecifierExcludeRegexes": ["^node_modules"]
 }

@@ -1,12 +1,12 @@
 ---
-import Icon from './Icon.astro';
-import { mailtoUrl, site, whatsappUrl } from '../data/site';
+import Icon from "./Icon.astro";
+import { mailtoUrl, site, whatsappUrl } from "../data/site";
 
 const links = [
-	{ href: '#proyectos', label: 'Proyectos', id: 'proyectos' },
-	{ href: '#stack', label: 'Stack', id: 'stack' },
-	{ href: '#sobre-mi', label: 'Sobre mí', id: 'sobre-mi' },
-	{ href: '#contacto', label: 'Contacto', id: 'contacto' },
+	{ href: "#proyectos", label: "Proyectos", id: "proyectos" },
+	{ href: "#stack", label: "Stack", id: "stack" },
+	{ href: "#sobre-mi", label: "Sobre mí", id: "sobre-mi" },
+	{ href: "#contacto", label: "Contacto", id: "contacto" },
 ];
 ---
 
@@ -19,25 +19,24 @@ const links = [
 			href="#top"
 			class="text-[0.95rem] font-semibold tracking-[-0.01em] whitespace-nowrap"
 		>
-			{site.firstName}<span class="text-muted">&nbsp;{site.lastName}</span>
+			{site.firstName}
+			<span class="text-muted">&nbsp;{site.lastName}</span>
 		</a>
 
 		<nav class="hidden md:block" aria-label="Principal">
 			<ul class="flex items-center gap-8">
-				{
-					links.map((link) => (
-						<li>
-							<a
-								href={link.href}
-								data-nav-link
-								data-section={link.id}
-								class="text-sm text-muted transition-colors duration-200 hover:text-ink"
-							>
-								{link.label}
-							</a>
-						</li>
-					))
-				}
+				{links.map((link) => (
+					<li>
+						<a
+							href={link.href}
+							data-nav-link
+							data-section={link.id}
+							class="text-sm text-muted transition-colors duration-200 hover:text-ink"
+						>
+							{link.label}
+						</a>
+					</li>
+				))}
 			</ul>
 		</nav>
 
@@ -60,55 +59,51 @@ const links = [
 				aria-label="Abrir menú"
 				class="flex h-11 w-11 items-center justify-center rounded-md border border-line text-ink transition-colors hover:bg-surface md:hidden"
 			>
-				<span data-icon-open class="flex"
-					><Icon name="menu" size={22} /></span
-				>
-				<span data-icon-close class="flex"
-					><Icon name="close" size={22} /></span
-				>
+				<span data-icon-open class="flex">
+					<Icon name="menu" size={22} />
+				</span>
+				<span data-icon-close class="flex">
+					<Icon name="close" size={22} />
+				</span>
 			</button>
 		</div>
 	</div>
 </header>
 
 <div id="menu-movil" data-menu-panel class="bg-bg" aria-hidden="true">
-		<div
-			class="shell flex h-[calc(100dvh-4rem)] flex-col justify-between overflow-y-auto py-8"
-		>
-			<nav aria-label="Menú móvil">
-				<ul class="flex flex-col">
-					{
-						links.map((link) => (
-							<li class="border-b border-line">
-								<a
-									href={link.href}
-									class="block py-4 text-[1.375rem] font-medium text-ink"
-								>
-									{link.label}
-								</a>
-							</li>
-						))
-					}
-				</ul>
-			</nav>
+	<div class="shell flex h-[calc(100dvh-4rem)] flex-col justify-between overflow-y-auto py-8">
+		<nav aria-label="Menú móvil">
+			<ul class="flex flex-col">
+				{links.map((link) => (
+					<li class="border-b border-line">
+						<a
+							href={link.href}
+							class="block py-4 text-[1.375rem] font-medium text-ink"
+						>
+							{link.label}
+						</a>
+					</li>
+				))}
+			</ul>
+		</nav>
 
-			<div class="flex flex-col gap-3 pt-8 pb-4">
-				<a
-					href={whatsappUrl}
-					target="_blank"
-					rel="noopener noreferrer"
-					class="btn btn-primary w-full"
-				>
-					<Icon name="whatsapp" size={18} />
-					Escribir por WhatsApp
-				</a>
-				<a href={mailtoUrl} class="btn btn-ghost w-full">
-					<Icon name="mail" size={18} />
-					Enviar un correo
-				</a>
-			</div>
+		<div class="flex flex-col gap-3 pt-8 pb-4">
+			<a
+				href={whatsappUrl}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="btn btn-primary w-full"
+			>
+				<Icon name="whatsapp" size={18} />
+				Escribir por WhatsApp
+			</a>
+			<a href={mailtoUrl} class="btn btn-ghost w-full">
+				<Icon name="mail" size={18} />
+				Enviar un correo
+			</a>
 		</div>
 	</div>
+</div>
 
 <style>
 	[data-menu-panel] {
@@ -132,58 +127,64 @@ const links = [
 		display: none;
 	}
 
-	[data-menu-toggle][aria-expanded='true'] [data-icon-open] {
+	[data-menu-toggle][aria-expanded="true"] [data-icon-open] {
 		display: none;
 	}
 
-	[data-menu-toggle][aria-expanded='true'] [data-icon-close] {
+	[data-menu-toggle][aria-expanded="true"] [data-icon-close] {
 		display: flex;
 	}
 </style>
 
 <script>
-	const header = document.querySelector<HTMLElement>('[data-header]');
-	const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
-	const panel = document.querySelector<HTMLElement>('[data-menu-panel]');
+	const header = document.querySelector<HTMLElement>("[data-header]");
+	const toggle =
+		document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+	const panel = document.querySelector<HTMLElement>("[data-menu-panel]");
 
-	const onScroll = () => header?.toggleAttribute('data-scrolled', window.scrollY > 8);
+	const onScroll = () =>
+		header?.toggleAttribute("data-scrolled", window.scrollY > 8);
 	onScroll();
-	window.addEventListener('scroll', onScroll, { passive: true });
+	window.addEventListener("scroll", onScroll, { passive: true });
 
 	if (toggle && panel) {
-		const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+		const isOpen = () => toggle.getAttribute("aria-expanded") === "true";
 
 		const setOpen = (open: boolean) => {
-			toggle.setAttribute('aria-expanded', String(open));
-			toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
-			panel.toggleAttribute('data-open', open);
-			panel.setAttribute('aria-hidden', String(!open));
-			document.documentElement.classList.toggle('overflow-hidden', open);
-			if (open) panel.querySelector<HTMLAnchorElement>('a')?.focus();
+			toggle.setAttribute("aria-expanded", String(open));
+			toggle.setAttribute(
+				"aria-label",
+				open ? "Cerrar menú" : "Abrir menú",
+			);
+			panel.toggleAttribute("data-open", open);
+			panel.setAttribute("aria-hidden", String(!open));
+			document.documentElement.classList.toggle("overflow-hidden", open);
+			if (open) panel.querySelector<HTMLAnchorElement>("a")?.focus();
 		};
 
-		toggle.addEventListener('click', () => setOpen(!isOpen()));
+		toggle.addEventListener("click", () => setOpen(!isOpen()));
 
-		panel.addEventListener('click', (event) => {
-			if ((event.target as HTMLElement).closest('a')) setOpen(false);
+		panel.addEventListener("click", (event) => {
+			if ((event.target as HTMLElement).closest("a")) setOpen(false);
 		});
 
-		document.addEventListener('keydown', (event) => {
-			if (event.key === 'Escape' && isOpen()) {
+		document.addEventListener("keydown", (event) => {
+			if (event.key === "Escape" && isOpen()) {
 				setOpen(false);
 				toggle.focus();
 			}
 		});
 
 		window
-			.matchMedia('(min-width: 768px)')
-			.addEventListener('change', (event) => {
+			.matchMedia("(min-width: 768px)")
+			.addEventListener("change", (event) => {
 				if (event.matches) setOpen(false);
 			});
 	}
 
-	const navLinks = document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]');
-	const sectionIds = ['proyectos', 'stack', 'sobre-mi', 'contacto'];
+	const navLinks =
+		document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]");
+	const sectionIds = ["proyectos", "stack", "sobre-mi", "contacto"];
 	const sections = sectionIds
 		.map((id) => document.getElementById(id))
 		.filter((el): el is HTMLElement => el !== null);
@@ -195,13 +196,13 @@ const links = [
 					if (!entry.isIntersecting) continue;
 					for (const link of navLinks) {
 						const active = link.dataset.section === entry.target.id;
-						link.toggleAttribute('aria-current', active);
-						link.classList.toggle('text-ink', active);
-						link.classList.toggle('text-muted', !active);
+						link.toggleAttribute("aria-current", active);
+						link.classList.toggle("text-ink", active);
+						link.classList.toggle("text-muted", !active);
 					}
 				}
 			},
-			{ rootMargin: '-45% 0px -50% 0px' },
+			{ rootMargin: "-45% 0px -50% 0px" },
 		);
 
 		for (const section of sections) observer.observe(section);

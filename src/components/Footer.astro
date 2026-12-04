@@ -1,13 +1,13 @@
 ---
-import { site } from '../data/site';
+import { site } from "../data/site";
 
 const year = new Date().getFullYear();
 
 const links = [
-	{ href: '#proyectos', label: 'Proyectos' },
-	{ href: '#stack', label: 'Stack' },
-	{ href: '#sobre-mi', label: 'Sobre mí' },
-	{ href: '#contacto', label: 'Contacto' },
+	{ href: "#proyectos", label: "Proyectos" },
+	{ href: "#stack", label: "Stack" },
+	{ href: "#sobre-mi", label: "Sobre mí" },
+	{ href: "#contacto", label: "Contacto" },
 ];
 ---
 
@@ -15,33 +15,31 @@ const links = [
 	<div class="shell flex flex-col gap-8 py-10 sm:flex-row sm:items-center sm:justify-between">
 		<div>
 			<p class="text-sm font-semibold">
-				{site.firstName}<span class="text-muted">&nbsp;{site.lastName}</span>
+				{site.firstName}
+				<span class="text-muted">&nbsp;{site.lastName}</span>
 			</p>
 			<p class="mt-1 text-sm text-muted">{site.role}</p>
 		</div>
 
 		<nav aria-label="Navegación del pie">
 			<ul class="flex flex-wrap gap-x-6 gap-y-2">
-				{
-					links.map((link) => (
-						<li>
-							<a
-								href={link.href}
-								class="text-sm text-muted transition-colors hover:text-ink"
-							>
-								{link.label}
-							</a>
-						</li>
-					))
-				}
+				{links.map((link) => (
+					<li>
+						<a
+							href={link.href}
+							class="text-sm text-muted transition-colors hover:text-ink"
+						>
+							{link.label}
+						</a>
+					</li>
+				))}
 			</ul>
 		</nav>
 	</div>
 
-	<div
-		class="shell flex flex-col gap-2 border-t border-line py-6 text-xs text-muted-dim sm:flex-row sm:items-center sm:justify-between"
-	>
-		<p>© {year} {site.name}. {site.location}.</p>
-		<p>Hecho con Astro y Tailwind.</p>
+	<div class="shell flex flex-col gap-2 border-t border-line py-6 text-xs text-muted-dim sm:flex-row sm:items-center sm:justify-between">
+		<p>
+			© {year} {site.name}. {site.location}.
+		</p>
 	</div>
 </footer>
