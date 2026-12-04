@@ -1,7 +1,7 @@
 ---
-import '@fontsource-variable/geist';
-import '../styles/global.css';
-import { site } from '../data/site';
+import "@fontsource-variable/geist";
+import "../styles/global.css";
+import { site } from "../data/site";
 
 interface Props {
 	title?: string;
@@ -13,44 +13,44 @@ const { title = site.seoTitle, description = site.description } = Astro.props;
 // `site` vive en astro.config.mjs: una sola fuente para canonical, OG y sitemap.
 const base = Astro.site ?? Astro.url.origin;
 const canonical = new URL(Astro.url.pathname, base).href;
-const ogImage = new URL('/og.png', base).href;
+const ogImage = new URL("/og.png", base).href;
 
 const person = {
-	'@type': 'Person',
+	"@type": "Person",
 	name: site.name,
 	jobTitle: site.jobTitle,
 	description: site.description,
 	url: canonical,
 	image: ogImage,
 	address: {
-		'@type': 'PostalAddress',
-		addressLocality: 'Bucaramanga',
-		addressRegion: 'Santander',
-		addressCountry: 'CO',
+		"@type": "PostalAddress",
+		addressLocality: "Bucaramanga",
+		addressRegion: "Santander",
+		addressCountry: "CO",
 	},
 	// Institución real: Unidades Tecnológicas de Santander (UTS).
 	alumniOf: {
-		'@type': 'CollegeOrUniversity',
-		name: 'Unidades Tecnológicas de Santander',
+		"@type": "CollegeOrUniversity",
+		name: "Unidades Tecnológicas de Santander",
 	},
 	knowsAbout: [
-		'Desarrollo full-stack',
-		'React',
-		'Node.js',
-		'Spring Boot',
-		'MongoDB',
-		'Docker',
-		'Figma',
-		'UX/UI',
+		"Desarrollo full-stack",
+		"React",
+		"Node.js",
+		"Spring Boot",
+		"MongoDB",
+		"Docker",
+		"Figma",
+		"UX/UI",
 	],
 	sameAs: [site.linkedin, site.github, site.instagram].filter(Boolean),
 };
 
 const jsonLd = {
-	'@context': 'https://schema.org',
-	'@type': 'ProfilePage',
+	"@context": "https://schema.org",
+	"@type": "ProfilePage",
 	url: canonical,
-	inLanguage: 'es-CO',
+	inLanguage: "es-CO",
 	mainEntity: person,
 };
 ---
@@ -62,6 +62,11 @@ const jsonLd = {
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
 
+		<meta
+			name="google-site-verification"
+			content="szAFd0-5TNvwwdPKegAfW9oo0UMXJMbNcVpH9sOgTEw"
+		/>
+
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<link rel="canonical" href={canonical} />
@@ -69,8 +74,18 @@ const jsonLd = {
 		<meta name="color-scheme" content="dark" />
 		<meta name="theme-color" content="#080b14" />
 		<link rel="icon" href="/favicon.ico" sizes="32x32" />
-		<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
-		<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+		<link
+			rel="icon"
+			href="/favicon-32.png"
+			type="image/png"
+			sizes="32x32"
+		/>
+		<link
+			rel="icon"
+			href="/icon-192.png"
+			type="image/png"
+			sizes="192x192"
+		/>
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
 		<meta property="og:type" content="website" />
@@ -85,7 +100,6 @@ const jsonLd = {
 		<meta property="og:image:height" content="630" />
 		<meta property="og:image:alt" content={`Portafolio de ${site.name}`} />
 
-		<!-- X/Twitter lee estas etiquetas; si faltan, cae a las de Open Graph. -->
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
@@ -99,7 +113,9 @@ const jsonLd = {
 		/>
 	</head>
 	<body>
-		<a class="skip-link" href="#contenido">Saltar al contenido</a>
+		<a class="skip-link" href="#contenido">
+			Saltar al contenido
+		</a>
 		<slot />
 	</body>
 </html>

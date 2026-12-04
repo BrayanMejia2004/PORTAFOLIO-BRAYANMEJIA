@@ -1,29 +1,52 @@
 ---
-import Icon from './Icon.astro';
-import cv from '../assets/Documentos/Hoja De Vida - Brayan Mejia.pdf';
-import { mailtoUrl, site, whatsappUrl } from '../data/site';
+import Icon from "./Icon.astro";
+import cv from "../assets/Documentos/Hoja De Vida - Brayan Mejia.pdf";
+import { mailtoUrl, site, whatsappUrl } from "../data/site";
 
 const links = [
-	{ href: site.linkedin, label: 'LinkedIn', icon: 'linkedin' as const, external: true },
+	{
+		href: site.linkedin,
+		label: "LinkedIn",
+		icon: "linkedin" as const,
+		external: true,
+	},
 	...(site.github
-		? [{ href: site.github, label: 'GitHub', icon: 'github' as const, external: true }]
+		? [
+				{
+					href: site.github,
+					label: "GitHub",
+					icon: "github" as const,
+					external: true,
+				},
+			]
 		: []),
-	{ href: site.instagram, label: 'Instagram', icon: 'instagram' as const, external: true },
-	{ href: cv, label: 'Descargar CV', icon: 'download' as const, external: false },
+	{
+		href: site.instagram,
+		label: "Instagram",
+		icon: "instagram" as const,
+		external: true,
+	},
+	{
+		href: cv,
+		label: "Descargar CV",
+		icon: "download" as const,
+		external: false,
+	},
 ];
 ---
 
-<section id="contacto" aria-labelledby="contacto-title" class="shell py-16 lg:py-24">
-	<div
-		class="relative overflow-hidden rounded-lg border border-line bg-surface px-6 py-12 sm:px-10 lg:px-16 lg:py-20"
-	>
+<section
+	id="contacto"
+	aria-labelledby="contacto-title"
+	class="shell py-16 lg:py-24"
+>
+	<div class="relative overflow-hidden rounded-lg border border-line bg-surface px-6 py-12 sm:px-10 lg:px-16 lg:py-20">
 		<div
-			class="pointer-events-none absolute -top-40 left-1/2 h-[34rem] w-[34rem] -translate-x-1/2 rounded-full opacity-[0.14] [background:radial-gradient(circle_at_center,#2563eb,transparent_60%)]"
+			class="pointer-events-none absolute -top-40 left-1/2 size-136 -translate-x-1/2 rounded-full opacity-[0.14] [background:radial-gradient(circle_at_center,#2563eb,rgba(37,99,235,0)_60%)]"
 			aria-hidden="true"
-		>
-		</div>
+		></div>
 
-		<div class="relative mx-auto max-w-[36rem] text-center">
+		<div class="relative mx-auto max-w-xl text-center">
 			<p class="label">Contacto</p>
 
 			<h2 id="contacto-title" class="mt-4 text-h2">
@@ -65,48 +88,54 @@ const links = [
 					class="inline-flex h-11 items-center gap-1.5 rounded-full border border-line px-3.5 text-xs text-muted transition-colors hover:border-muted/60 hover:text-ink"
 				>
 					<Icon name="copy" size={14} />
-					<span data-copy-label aria-live="polite">Copiar</span>
+					<span data-copy-label aria-live="polite">
+						Copiar
+					</span>
 				</button>
 			</div>
 
-			<ul
-				class="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 border-t border-line pt-8"
-			>
-				{
-					links.map((link) => (
-						<li>
-							<a
-								href={link.href}
-								target={link.external ? '_blank' : undefined}
-								rel={link.external ? 'noopener noreferrer' : undefined}
-								download={link.icon === 'download' ? true : undefined}
-								class="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-ink"
-							>
-								<Icon name={link.icon} size={16} />
-								{link.label}
-							</a>
-						</li>
-					))
-				}
+			<ul class="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 border-t border-line pt-8">
+				{links.map((link) => (
+					<li>
+						<a
+							href={link.href}
+							target={link.external ? "_blank" : undefined}
+							rel={
+								link.external
+									? "noopener noreferrer"
+									: undefined
+							}
+							download={
+								link.icon === "download" ? true : undefined
+							}
+							class="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-ink"
+						>
+							<Icon name={link.icon} size={16} />
+							{link.label}
+						</a>
+					</li>
+				))}
 			</ul>
 		</div>
 	</div>
 </section>
 
 <script>
-	const button = document.querySelector<HTMLButtonElement>('[data-copy-email]');
-	const label = button?.querySelector<HTMLElement>('[data-copy-label]');
+	const button =
+		document.querySelector<HTMLButtonElement>("[data-copy-email]");
+	const label = button?.querySelector<HTMLElement>("[data-copy-label]");
 
-	button?.addEventListener('click', async () => {
+	button?.addEventListener("click", async () => {
 		const email = button.dataset.email;
 		if (!email || !label) return;
 
 		try {
 			await navigator.clipboard.writeText(email);
-			label.textContent = 'Copiado';
+			label.textContent = "Copiado";
 		} catch {
 			// Sin permiso de portapapeles: dejamos el correo seleccionado.
-			const text = document.querySelector<HTMLElement>('[data-email-text]');
+			const text =
+				document.querySelector<HTMLElement>("[data-email-text]");
 			if (text) {
 				const range = document.createRange();
 				range.selectNodeContents(text);
@@ -114,12 +143,12 @@ const links = [
 				selection?.removeAllRanges();
 				selection?.addRange(range);
 			}
-			label.textContent = 'Ctrl + C';
+			label.textContent = "Ctrl + C";
 			return;
 		}
 
 		window.setTimeout(() => {
-			label.textContent = 'Copiar';
+			label.textContent = "Copiar";
 		}, 2000);
 	});
 </script>
